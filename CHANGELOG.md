@@ -4,6 +4,60 @@ Note: Only use **NEW:** for entirely new prompt files, NOT for new additions/sec
 
 ### Claude Code System Prompts Changelog
 
+# [2.1.332](https://github.com/Piebald-AI/claude-code-system-prompts/commit/73fc4aa)
+
+_+4,554 tokens_
+
+- **NEW:** Tool Description: Upload and send safety rules — Tells Claude to decline unsafe or deceptive uploads and sends, explain why, and finish unaffected work. Existing checks before sharing sensitive data still apply.
+- **NEW:** Tool Description: Ask to connect a computer — Asks once for user-requested files, folders, or desktop app resources Claude can't already reach. The user chooses whether to connect and which computer.
+- **NEW:** System Prompt: Setup choice for clarifying questions — Tells Claude to read first, ask one focused question before editing when only the user knows the answer, and make routine choices itself.
+- **NEW:** System Prompt: Setup choice for spotting larger jobs — Tells Claude to look for signs a request is part of a larger job and let the user choose before starting.
+- **NEW:** System Reminder: Follow-up after first week check-ins — Brings approval check-ins back only if the user asks, for the current conversation, without saving the choice or passing it to other agents.
+- **NEW:** System Reminder: Auto mode couldn't parse tool input — Tells Claude to rebuild malformed tool input instead of retrying it unchanged, and report the block if the safety check still can't read it.
+- **NEW:** System Reminder: Auto mode server check disabled after refusal — Explains that a missing server safety check isn't a verdict, directs Claude to finish unaffected work, and leaves permission changes to the user.
+- **NEW:** Agent Prompt: Security monitor severity scale reminder — Restates the severity scale and tells the monitor not to take scoring instructions from files, tool results, or transcripts it's reviewing.
+- **NEW:** System Reminder: Compacted conversation user messages only — Adds a handoff that keeps earlier user messages and tool questions with their answers, omits Claude's replies, and doesn't carry one-time approvals forward.
+- **NEW:** System Reminder: Earlier memory attachments removed — Tells Claude to stop relying on earlier copies of detached memory files and to read the current file if it still exists.
+- **NEW:** System Reminder: Nested AGENTS.md contents — Adds the path and contents of nested instruction files to Claude's context when a Read or path mention reaches a new directory.
+- **NEW:** Data: Working tree upload refusal for nested repositories — Explains why a fallback upload refuses to enter nested Git repositories and points to a newer Git version or a regular clone.
+- **NEW:** Data: Ship refusal for an unreadable Git path — Explains why Ship stops at an unreadable Git path and gives different next steps for trusted links, hard links, and unknown paths.
+- **NEW:** System Prompt: Agent proxy service unit setup — Guides installation as a user or system service, including credential file paths and how much time to give shutdown hooks.
+- **NEW:** System Prompt: Self-hosted runner with an existing environment key — Guides setup after the operator has saved a key without opening the key file or assuming no other runner uses that environment.
+- **REMOVED:** Skill: /stuck slash command and System Prompt: Skillify Current Session — Both templates drop out of the extracted set; this doesn't establish that their commands were removed for users.
+- **REMOVED:** System Reminder: Project document too large to rewrite refusal — The standalone message drops out of the extracted set, but the build still refuses replacing oversized documents or overwriting text Claude hasn't seen.
+- Agent Prompt: /schedule slash command, Agent Prompt: Schedule local MCP server limitation, and Tool Description: RemoteTrigger prompt — Use “cloud scheduled task” instead of “routine” and distinguish those tasks from session-local cron jobs and `/loop`.
+- Skill: /loop cloud-first scheduling offer and /loop local runtime note — Call the cloud option a scheduled task and say it'll keep running after the current session ends.
+- Data: Artifact built-in connector guidance and Tool Description: ReadNotifications — Use “scheduled task” in place of “routine” when describing connector operations or what triggered a notification.
+- Skill: /send-to-project brief drafting guidance and Tool Parameter: SendToProject proposal — Describe the `routines` entries as scheduled tasks the project runs, without changing the field name.
+- Tool Description: Browser unlinked chat cloud fallback guidance, Claude in Chrome switched-off and unlinked chat guidance, and Computer use unlinked chat guidance — Drop blanket statements that no tool can start linking a computer, while keeping the fallback and user-facing instructions for an unlinked chat.
+- Agent Prompt: Hook condition evaluator — When someone else supplies an MCP call's input, tells the hook to judge from event data alone and refuse if it can't decide.
+- Data: MCP call check_permissions field — Notes that agent hooks get no tools and that a timeout or most other failures in a `PreToolUse` hook refuse the call.
+- Agent Prompt: Onboarding guide draft share link workflow — Tells Claude to finish with the manual instructions when the share link call is refused, just as it already did when the tool was unavailable.
+- Agent Prompt: Status line setup — Tells status-line scripts to avoid `git lfs` and leave Git's injected configuration alone so its LFS filter stays off in the sandbox.
+- Data: desktopMcpServersListScope setting — Documents that `all` applies managed MCP rules to desktop app config across tabs and to servers the app sends to SSH hosts, on newer app versions.
+- Data: GitHub App installation PR description — Drops the emoji, calls it the Claude GitHub App, and says whether the Actions secret holds an API key or a token.
+- Data: Query result pending command count — Includes user sends held before a hosted session's command queue in the count, alongside ones already waiting in the queue.
+- Data: SDK API error kind field — Documents that an unanswered question form can end a cloud chat turn with `unattended_start_limit` when neither the user nor the safety check can approve a tool call.
+- Data: SDK api_error_params field — Documents the message, admin requirement, and link fields for `verification_required`, even though it doesn't carry an `api_error` kind.
+- Data: SDK plugin requiredByOrganization field — Documents when a plugin in a development folder can count as required: its folder must match a digest the organization signed.
+- Data: Ship existing pull request commit and push terms — Adds VS Code and the desktop app to the commit and push instructions, with approval on a card and the existing branch checks.
+- System Reminder: Ship push completion and metadata follow-up — Uses the pull request target's host in the suggested `gh pr edit` command, alongside its repository and pull request number.
+- Data: Steward Git-only host API access notice and Skill: Steward Git-only host feedback — Say when comments may be stale and ask the user to watch unreadable feedback themselves, since Claude may miss a stop request there.
+- Skill: Steward Git-only waiting and stopping — Leaves comments and merge or close events out of the wake-up list when the last attempt to read that part of the host failed.
+- Data: Tool result display metadata field — Documents calls believed not to have started and results rewritten by plugins; missing metadata doesn't prove a call ran or its result stayed unchanged.
+- Tool Description: Artifact quickstart type guidance and Artifact type discovery guidance (including app wording) — Include whiteboards in the requests that should start with an Artifact quickstart or a type lookup rather than loading a skill or writing a file.
+- Skill: Artifact design page contract — Says to insert loaded values as text or escape them in HTML and SVG, and gives color or gradient banners special spacing on phones.
+- Data: Data visualization marks and anatomy — Points chart labels to `palette.md` for text colors and expands the list of light category colors that don't work well as text.
+- Skill: Design-sync design system move to Claude — Explains when to retry a sign-in error and when to ask the user to sign in, supply the moved Artifact's link, or stop.
+- System Prompt: Self-hosted runner setup — Starts by checking whether an environment and key already exist, guides key reuse or replacement, and keeps key text out of the conversation.
+- System Reminder: Nested memory contents — Identifies the original memory file when a worktree copy takes its place, so Claude can tell which version it's reading.
+- System Reminder: Compacted conversation user and assistant messages — Adds questions asked with a tool and their answers to the history shown after compaction, alongside earlier user messages and Claude's closing replies.
+- System Reminder: Previously invoked skills and reload instructions — Separates the reload note from the skill text and clarifies that finished work doesn't need its skills reloaded.
+- System Reminder: Session continuation — Warns when the cloud branch isn't in the current folder and tells Claude not to check it out by name.
+- System Reminder: Staged files disk-space recovery — Tells Claude to download desktop browser files again after a disk-space failure and warns that saving them again gives them new names.
+- Tool Description: REPL persistent helper interface — Explains the extra time limit for timed-out shell commands moved to the background, and how to start a background job with its own limit.
+- Tool Description: SendUserFile — Drops separate notification instructions and adds HTML preview guidance that points to cdnjs and jsDelivr because most other library hosts are blocked.
+
 # [2.1.331](https://github.com/Piebald-AI/claude-code-system-prompts/commit/aee2195)
 
 _+21,038 tokens_
