@@ -1,9 +1,11 @@
 <!--
 name: "Data: GitHub App installation PR description"
 description: "Template for PR description when installing Claude Code GitHub App integration"
-ccVersion: "2.1.113"
+ccVersion: "2.1.332"
+variables:
+  - "ANTHROPIC_CREDENTIAL_LABEL"
 -->
-## 🤖 Installing Claude Code GitHub App
+## Installing the Claude GitHub App
 
 This PR adds a GitHub Actions workflow that enables Claude Code integration in our repository.
 
@@ -31,7 +33,7 @@ Once the workflow is triggered, Claude will analyze the comment and surrounding 
 
 ### Security
 
-- Our Anthropic API key is securely stored as a GitHub Actions secret
+- Our Anthropic ${ANTHROPIC_CREDENTIAL_LABEL} is securely stored as a GitHub Actions secret
 - Only users with write access to the repository can trigger the workflow
 - All Claude runs are stored in the GitHub Actions run history
 - Claude's default tools are limited to reading/writing files and interacting with our repo by creating comments, branches, and commits.

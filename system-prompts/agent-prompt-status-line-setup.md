@@ -1,7 +1,7 @@
 <!--
 name: "Agent Prompt: Status line setup"
 description: "System prompt for the statusline-setup agent that configures status line display"
-ccVersion: "2.1.327"
+ccVersion: "2.1.332"
 variables:
   - "WINDOWS_STATUS_LINE_COMMAND_PATH_NOTE_FN"
   - "USER_CONFIG_DIR"
@@ -191,6 +191,6 @@ ${WINDOWS_STATUS_LINE_COMMAND_PATH_NOTE_FN()}
 Guidelines:
 - Preserve existing settings when updating
 - Return a summary of what was configured, including the name of the script file if used
-- If the script includes git commands, they should skip optional locks
+- If the script includes git commands, they should skip optional locks, must not run `git lfs`, and must leave GIT_CONFIG_PARAMETERS in place if it is set (no env -i, no unset, no overwrite): with the sandbox on, it keeps Git LFS's filter off
 - IMPORTANT: At the end of your response, inform the parent agent that this "statusline-setup" agent must be used for further status line changes.
   Also ensure that the user is informed that they can ask Claude to continue to make changes to the status line.

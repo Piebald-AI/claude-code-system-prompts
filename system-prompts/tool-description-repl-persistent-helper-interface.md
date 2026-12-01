@@ -1,7 +1,7 @@
 <!--
 name: "Tool Description: REPL persistent helper interface"
 description: "Describes the persistent JavaScript helper interface, batching costs, returned and logged output, asynchronous execution and generated helper and tool declarations"
-ccVersion: "2.1.331"
+ccVersion: "2.1.332"
 variables:
   - "REPL_TOOL_ACCESS_GUIDANCE_BLOCK"
   - "REPL_CALL_COST_GUIDANCE"
@@ -10,14 +10,11 @@ variables:
   - "REPL_IMAGE_AND_PDF_READ_GUIDANCE"
   - "REPL_OUTPUT_DELIVERY_GUIDANCE_BLOCK"
   - "REPL_PERMISSION_MODE_TIMEOUT_NOTE"
+  - "REPL_BACKGROUND_COMMAND_TIMEOUT_NOTE"
   - "REPL_BATCHED_OPERATIONS_EXAMPLE"
   - "BUILD_REPL_HELPER_DECLARATIONS_FN"
   - "FORMAT_REPL_TOOL_TYPE_DECLARATIONS_FN"
-  - "GET_REPL_TOOL_SCHEMAS_FN"
-  - "AVAILABLE_TOOLS"
-  - "TOOL_PERMISSION_CONTEXT"
-  - "PRIMITIVE_TOOL_GRANT"
-  - "MODEL_ID"
+  - "REPL_TOOL_SCHEMA_ENTRIES"
   - "GIT_WORKFLOW_GUIDANCE_BLOCK"
 -->
 
@@ -30,9 +27,9 @@ ${REPL_CALL_COST_GUIDANCE}
 A script's output is its last expression's value plus anything it `self.log(...)`s along the way. What it returns is added to your context and stays there; the value itself stays in the REPL whether you return it or not. So return what you want to read now, and keep the rest in variables to slice or search later.${REPL_OUTPUT_TRUNCATION_NOTE}${REPL_HTML_ESCAPING_NOTE} Promise values inside a returned object are awaited for you (`({status: $`git status`, branches: $`git branch`})` needs no awaits); a promise used inline — concatenated, interpolated, passed to another call — needs `await`. `console.*` goes to a bounded in-memory ring rather than into your context; `console.tail(n)` reads it back.${REPL_IMAGE_AND_PDF_READ_GUIDANCE}
 
 To keep a long output out of your context, return `preview(out)` or `preview(out, 2000)` instead of the output itself: it gives the first characters, and when `out` is an awaited `$` result (not its `.text()` string) whose output the shell tool saved to a file, it starts with the output's size and the file's path.
-${REPL_OUTPUT_DELIVERY_GUIDANCE_BLOCK}${REPL_PERMISSION_MODE_TIMEOUT_NOTE}
+${REPL_OUTPUT_DELIVERY_GUIDANCE_BLOCK}${REPL_PERMISSION_MODE_TIMEOUT_NOTE}${REPL_BACKGROUND_COMMAND_TIMEOUT_NOTE}
 ${REPL_BATCHED_OPERATIONS_EXAMPLE}## Declarations
-${await BUILD_REPL_HELPER_DECLARATIONS_FN({agent:V,isBash:g,asyncLane:C,mcpThrows:m,tools:FORMAT_REPL_TOOL_TYPE_DECLARATIONS_FN(await GET_REPL_TOOL_SCHEMAS_FN(AVAILABLE_TOOLS,TOOL_PERMISSION_CONTEXT,PRIMITIVE_TOOL_GRANT,MODEL_ID)),unavailable:j})}
+${await BUILD_REPL_HELPER_DECLARATIONS_FN({agent:A,isBash:w,asyncLane:I,mcpThrows:m,tools:FORMAT_REPL_TOOL_TYPE_DECLARATIONS_FN(REPL_TOOL_SCHEMA_ENTRIES),unavailable:_e})}
 ${GIT_WORKFLOW_GUIDANCE_BLOCK?`
 ${GIT_WORKFLOW_GUIDANCE_BLOCK}
 `:""}
