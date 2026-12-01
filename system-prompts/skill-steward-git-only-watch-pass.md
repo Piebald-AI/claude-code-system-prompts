@@ -1,7 +1,7 @@
 <!--
 name: "Skill: Steward git-only watch pass"
 description: "Runs one git-only branch watch pass over review findings, host feedback, incoming commits and conflicts, then pushes permitted fixes and schedules another pass or stops"
-ccVersion: "2.1.331"
+ccVersion: "2.1.333"
 variables:
   - "STEWARD_COMMAND_NAME"
   - "HEAD_BRANCH"
@@ -22,7 +22,8 @@ variables:
   - "REMOTE_HAS_NEW_COMMITS"
   - "BUILD_HOST_FEEDBACK_GUIDANCE_FN"
   - "HOST_FEEDBACK_CONTEXT"
-  - "FORMAT_SANDBOX_DOMAIN_NOTE_FN"
+  - "HEAD_TIP_OR_REMOTE_REF"
+  - "FETCH_BASE_FOR_MERGE_GUIDANCE"
   - "REVIEW_HANDOFF_NOTE_FN"
   - "BUILD_GIT_ONLY_WAIT_AND_STOP_GUIDANCE_FN"
 -->
@@ -43,8 +44,8 @@ ${BRANCH_WATCH.host===void 0?"":BUILD_HOST_FEEDBACK_GUIDANCE_FN(REMOTE_HOST_NAME
 1. **Look.** `${WATCH_COMMANDS.status}` and `${WATCH_COMMANDS.head}`. If ${BRANCH_WATCH.host===void 0?"neither line above":'nothing under "How it stands" or "What '+REMOTE_HOST_NAME+' says"'} calls for work, no review waits for step 2, and neither a fix of yours nor a commit of the user's that you named at the start waits to go up, go on to "Waiting".
 2. **Review findings** in this conversation that you haven't dealt with. The review would rather report a doubtful finding than miss a bug, so check each one against the code and against what the branch's commits say the change is for. Drop what is wrong. Take what needs a redesign or more scope to the user. Fix the rest, and every other place in the diff with the same fault.${BRANCH_WATCH.host===void 0?"":`
    **Red checks and asks**, likewise: for a red check, run the project's own tests and fix what this branch's diff broke. Do a small ask of somebody whose words were kept. Take a large one, or one that you doubt, to the user.`}
-3. **Commits that this checkout never had:** take them in, as "Pushing" says. But if `${WATCH_COMMANDS.status}` shows the branch ahead and behind at once because the user rewrote commits here (an amend, a rebase, a reset), take nothing in and push nothing: tell them that only a forced push of their own puts it up. And if somebody moved the branch back or aside, take nothing in and push nothing, since a push would undo what they did: tell the user.
-4. **Conflict:** `${WATCH_COMMANDS.fetchBase}`${FORMAT_SANDBOX_DOMAIN_NOTE_FN(REMOTE_HOST_NAME)}, then `${WATCH_COMMANDS.mergeBase}`. Regenerate generated files with the project's own command. To finish, `${WATCH_COMMANDS.add}` the files that you resolved and run `${WATCH_COMMANDS.commitMerge}`. If you can't resolve it, `${WATCH_COMMANDS.mergeAbort}` and tell the user.${REVIEW_HANDOFF_NOTE_FN()} If Claude Code refuses the merge because of a file that it would change, such as Claude Code's settings, `.mcp.json`, or a path that the sandbox protects, that merge is the user's: tell them once.${REVIEW_HANDOFF_NOTE_FN()} Name it in each later report as what the branch waits for, and don't try it again until they have merged it. With no conflict, don't merge the base.
+3. **Commits that this checkout never had:** take them in, as "Pushing" says. But if `git log --oneline ${HEAD_TIP_OR_REMOTE_REF}..HEAD` and `git log --oneline HEAD..${HEAD_TIP_OR_REMOTE_REF}` both list commits because the user rewrote commits here (an amend, a rebase, a reset), take nothing in and push nothing: tell them that only a forced push of their own puts it up. And if somebody moved the branch back or aside, take nothing in and push nothing, since a push would undo what they did: tell the user.
+4. **Conflict:** ${FETCH_BASE_FOR_MERGE_GUIDANCE}, then `${WATCH_COMMANDS.mergeBase}`. Regenerate generated files with the project's own command. To finish, `${WATCH_COMMANDS.add}` the files that you resolved and run `${WATCH_COMMANDS.commitMerge}`. If you can't resolve it, `${WATCH_COMMANDS.mergeAbort}` and tell the user.${REVIEW_HANDOFF_NOTE_FN()} If Claude Code refuses the merge because of a file that it would change, such as Claude Code's settings, `.mcp.json`, or a path that the sandbox protects, that merge is the user's: tell them once.${REVIEW_HANDOFF_NOTE_FN()} Name it in each later report as what the branch waits for, and don't try it again until they have merged it. With no conflict, don't merge the base.
 5. **Push**, as the rules say, if you changed anything, or if commits of the user's that you named at the start aren't up yet.
 
 ${BUILD_GIT_ONLY_WAIT_AND_STOP_GUIDANCE_FN(BRANCH_WATCH,WATCH_PASS_OPTIONS.times)}

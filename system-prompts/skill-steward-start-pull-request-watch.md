@@ -1,7 +1,7 @@
 <!--
 name: "Skill: Steward start pull request watch"
 description: "Sets up a watch with or without an initial review, avoids duplicate reviews, and hands off to the first pass"
-ccVersion: "2.1.331"
+ccVersion: "2.1.333"
 variables:
   - "STEWARD_COMMAND_NAME"
   - "SHOULD_REVIEW"
@@ -25,6 +25,7 @@ variables:
   - "REVIEW_AGENT_SETTINGS"
   - "REMOTE_PULL_REQUEST_HEAD"
   - "REVIEW_TOOL_GUIDANCE"
+  - "FORMAT_CHECKOUT_CD_PREFIX_FN"
   - "SCHEDULE_WAKEUP_TOOL_NAME"
   - "FORMAT_WATCH_PROMPT_FN"
   - "FIRST_PASS_DELAY_SECONDS"
@@ -57,7 +58,7 @@ ${BUILD_REVIEW_AGENT_GUIDANCE_FN(REVIEW_AGENT_SETTINGS)} In this order:
 
 ## 2. Review
 
-${REVIEW_TOOL_GUIDANCE} Unless step 1 set it, TARGET is `${WATCHED_PULL_REQUEST.baseRemote}/${WATCHED_PULL_REQUEST.baseBranch}...HEAD`, after `${WATCH_COMMANDS.fetchBase}`, so that the review covers the local head and its unpushed commits.
+${REVIEW_TOOL_GUIDANCE} Unless step 1 set it, TARGET is `${WATCHED_PULL_REQUEST.baseRemote}/${WATCHED_PULL_REQUEST.baseBranch}...HEAD`, after `${FORMAT_CHECKOUT_CD_PREFIX_FN(WATCHED_PULL_REQUEST)}${WATCH_COMMANDS.fetchBase}`, so that the review covers the local head and its unpushed commits.
 
 If the tool says that the review runs in the background, say so in one line and end your turn, with no wake-up: the findings begin the next turn.
 

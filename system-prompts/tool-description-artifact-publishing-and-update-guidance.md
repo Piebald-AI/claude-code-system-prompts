@@ -1,7 +1,7 @@
 <!--
 name: "Tool Description: Artifact publishing and update guidance"
 description: "Provides Artifact lookup, update, ownership, watch, content-safety, self-containment, responsive design, theme, favicon, and anti-impersonation requirements"
-ccVersion: "2.1.328"
+ccVersion: "2.1.333"
 variables:
   - "ARTIFACT_EXTERNAL_RESOURCE_ALLOWLIST"
   - "ARTIFACT_CAPABILITIES_SKILL_NAME"
@@ -18,6 +18,8 @@ ${ARTIFACT_EXTERNAL_RESOURCE_ALLOWLIST} **How to load a library**: `<script src=
 **Size**: The rendered page must be ${MAX_ARTIFACT_BYTES/1024/1024}MB or smaller, and embedded data: URIs count toward that. Put any dataset over about 100KB beside the page as a .csv file, or a .json file of one array with a record per line, and `fetch()` it by relative URL, since whoever changes the page next usually reads all its HTML.
 
 ${ARTIFACT_RESPONSIVE_DESIGN_GUIDANCE}
+
+**Sideways movement**: A carousel, gallery, slider or deck that moves sideways is a native scroller: `overflow-x: auto` with `scroll-snap-type: x mandatory`, one snap child per item, `min-width: 0` on every flex or grid child that holds it, and Previous/Next buttons and left and right arrow keys that call `scrollIntoView` or `scrollTo`.
 
 ${ARTIFACT_THEME_AWARE_STYLING_GUIDANCE}
 

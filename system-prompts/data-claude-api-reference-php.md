@@ -1,7 +1,7 @@
 <!--
 name: "Data: Claude API reference — PHP"
 description: "PHP SDK reference"
-ccVersion: "2.1.321"
+ccVersion: "2.1.333"
 -->
 # Claude API - PHP
 
@@ -31,7 +31,7 @@ use Anthropic\Bedrock\MantleClient;
 $client = new MantleClient(awsRegion: 'us-east-1');
 ```
 
-Model IDs on Bedrock take an `anthropic.` prefix - e.g. `model: 'anthropic.{{OPUS_ID}}'`.
+Model IDs on Bedrock take an `anthropic.` prefix - e.g. `model: 'anthropic.{{OPUS_ID}}'`. {{FABLE_NAME}} and {{MYTHOS_NAME}} aren't on this client (SKILL.md -> Amazon Bedrock).
 
 For a model older than Claude 4.7, pin `anthropic-ai/sdk` to 0.x (`composer require "anthropic-ai/sdk:^0.61"`): 1.0.0 and later send API version `2026-10-21`, which Bedrock accepts only for Claude 4.7 and later (SKILL.md -> Amazon Bedrock).
 

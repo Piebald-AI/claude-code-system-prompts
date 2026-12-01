@@ -1,7 +1,7 @@
 <!--
 name: "Data: Claude Code gateway customer-routed inference protocol"
 description: "Conditional extension to the Claude Code gateway protocol defining customer-routed inference authentication, forwarding, response hygiene, error recovery, policy blocking, discovery, and endpoint requirements"
-ccVersion: "2.1.288"
+ccVersion: "2.1.333"
 -->
 
 ## Customer-routed inference
@@ -13,16 +13,18 @@ rules are the contract any gateway (this one or third-party software)
 must honor to serve such clients.
 
 **Authentication.** The client sends `Authorization: Bearer <token>` where
-the token is a compact JWS with header `typ: "cri+jwt"`, `alg: ES256`,
-and a `kid` naming a key in Anthropic's published CRI JWKS. The issuer
+the token is a compact JWS with header `typ: "cri+jwt"`, `alg: ES256`
+(the only one issued today), and a `kid` naming a key in Anthropic's
+published CRI JWKS. The issuer
 is `https://api.anthropic.com/api/oauth/cri`: its OIDC-style discovery
 document at `{issuer}/.well-known/openid-configuration` names the
 `jwks_uri` (`{issuer}/jwks.json`), so configure your verifier from the
 issuer alone or pin that JWKS URL directly. Verify each token
 entirely offline — no per-request call to Anthropic — and admit the
-caller only when ALL of: the ES256 signature verifies against Anthropic's
-CRI JWKS (accept no other algorithm, and use no other key set for tokens
-of this type); `iss` is exactly the issuer above; `typ` is
+caller only when ALL of: the signature verifies against Anthropic's
+CRI JWKS (accept only the algorithm for that key's curve, which is ES256
+for P-256, ES384 for P-384 and ES512 for P-521, and use no other key set
+for tokens of this type); `iss` is exactly the issuer above; `typ` is
 exactly `cri+jwt`; `aud` matches an audience value registered for YOUR
 gateway (reject every other audience — this is what stops a token minted
 for another org's gateway from replaying here); `exp`/`nbf` hold

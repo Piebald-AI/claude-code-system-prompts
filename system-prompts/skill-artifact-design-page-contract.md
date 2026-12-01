@@ -1,7 +1,7 @@
 <!--
 name: "Skill: Artifact design page contract"
 description: "Defines the Artifact page contract that opens the artifact-design skill: publishing skeleton, allowed script and font sources, sandboxed browser APIs, responsive layout, theming and the single-check authoring workflow"
-ccVersion: "2.1.332"
+ccVersion: "2.1.333"
 -->
 # Page contract
 
@@ -12,6 +12,8 @@ Loading: scripts only from cdnjs.cloudflare.com (preferred), cdn.jsdelivr.net/np
 The sandbox ignores alert/confirm/prompt, print, downloads, clipboard reads, camera, microphone, location, motion, Web Share, service workers and WebRTC; don't offer them (file inputs and drag-and-drop work). Build confirmations into the page. Handle form submit in script with preventDefault(). Link out with plain <a href>, not window.open. tel:, sms: and mailto: may do nothing, so show the number or address as text too, and never say a message was sent. Clipboard writes, audio, fullscreen and pointer lock need a click; catch failures. localStorage is one viewer's, may throw or be empty: try/catch, render without it, conveniences only. Only a plain #name survives in the URL; route on it only for views worth linking (letters, digits, hyphens; never settings, sidebar, customize, upgrade, downloads or comment-*), on load and hashchange, and keep keys and private values out. Give form controls stable ids. If viewers have state to lose (a game, a long form), register window.claude?.hot?.snapshot(()=>state) with plain JSON state and boot with window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{}).
 
 It must work at 400px wide, and beside a chat at about 700px, with no sideways page scroll: side gutter of at least 16px written padding-left:max(5vw,16px,env(safe-area-inset-left,0px)) and the same on the right, on body or each band's inner wrapper (the meta tag above promises both; vertical padding via padding-block); min-width:0 on grid and flex children holding text; every table, code block and wide diagram sits in its own overflow-x:auto wrapper. Anything fixed to an edge adds that edge's env(safe-area-inset-*) to its padding; a sticky header uses top:env(safe-area-inset-top,0px) with a fixed body::before of that height painting the band above it. A hero or band that opens the page on only a colour or CSS gradient runs up to the screen's edge: margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 3rem), with no side margins and the gutter inside it, not on body. Leave both off when an img, svg scene, video, canvas or url() fills or backs it (the phone app then holds the whole page below its bar), and off a sticky header. One-screen apps use height:100% on html and body, not 100vh.
+
+A carousel, gallery, slider or deck that moves sideways is a native scroller: overflow-x:auto with scroll-snap-type:x mandatory, one snap child per item, min-width:0 on every flex or grid child that holds it, and Previous/Next buttons and left and right arrow keys that call scrollIntoView or scrollTo.
 
 The viewer's theme is data-theme="dark" or "light" on the root, or nothing (then prefers-color-scheme decides); the page must read well in all three, with an explicit body background. Everything meant to be read is there at load, with nothing waiting for a scroll to reveal it; a tool opens in a realistic working state with the person's data or marked examples.
 

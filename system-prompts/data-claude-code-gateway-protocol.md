@@ -1,7 +1,7 @@
 <!--
 name: "Data: Claude Code gateway protocol"
 description: "Markdown reference documenting the Claude Code gateway wire contract, including OAuth 2.0 device flow, RFC 8414 discovery, Messages API inference, managed settings, model discovery, OTLP telemetry, error envelopes, TLS certificate pinning, and proxying to Bedrock, Vertex, and Foundry"
-ccVersion: "2.1.328"
+ccVersion: "2.1.333"
 variables:
   - "REQUEST_TAGS_BETA"
 -->
@@ -321,24 +321,28 @@ When the cap is reached, reject `POST /v1/messages` before proxying:
     anthropic-ratelimit-unified-overage-period: daily
     anthropic-ratelimit-unified-overage-disabled-reason: org_spend_cap_reached
 
-    {"type":"error","error":{"type":"billing_error","message":"spend limit reached · resets Aug 8 · request an increase at https://go.corp.example.com/claude-limits"}}
+    {"type":"error","error":{"type":"billing_error","message":"spend limit reached · resets Aug 8 · request an increase at https://go.corp.example.com/claude-limits","details":{"error_code":"spend_limit_reached"}}}
 
 Leave `representative-claim` and `overage-status` off the 429. With them the
 client composes its own "You've hit your limit" line and drops your message;
 without them it prints `error.message` as-is (older clients too, behind a
 generic "API Error" prefix), so put when the cap resets and what the user
-should do next in that one sentence. `retry-after` is seconds until the
+should do next in that one sentence. You can also send `details.error_code`
+as shown, but only when the user's own cap is reached. Claude Code 2.1.274 and
+later pass it to Claude Desktop, so that Desktop can know this refusal without
+reading your sentence. `retry-after` is seconds until the
 reset; `x-should-retry: false` keeps the SDK from retrying into the block. If
 you can't read your counter and choose to fail closed, send the 429 with
 `x-should-retry: false`,
 `anthropic-ratelimit-unified-overage-disabled-reason: fetch_error`, and a
-message, nothing else. This gateway sends exactly the shapes above for caps
+message, nothing else. Leave `details` off: you don't know that the cap is
+reached. This gateway sends exactly the shapes above for caps
 set through its admin API (`overage-period` is `daily`, `weekly`, or
 `monthly`); when several caps apply it describes the fullest one, or once
 blocked the one that resets last. When what ran out is a budget the user's
 whole group shares, it sends the `monthly` shape plus
 `anthropic-ratelimit-unified-overage-scope: group_pool`, which tells the
-client that the user's own cap is not what blocked them.
+client that the user's own cap is not what blocked them, and no `details`.
 
 To show the user dollars as well ("$271.40 / $500.00 spent"), also answer
 `GET /api/oauth/usage`, the path claude.ai serves Claude Code's usage data on,
