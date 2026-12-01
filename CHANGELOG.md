@@ -4,6 +4,67 @@ Note: Only use **NEW:** for entirely new prompt files, NOT for new additions/sec
 
 ### Claude Code System Prompts Changelog
 
+# [2.1.333](https://github.com/Piebald-AI/claude-code-system-prompts/commit/39e6e63)
+
+_+13,277 tokens_
+
+- **NEW:** Skill: Code Review default-branch REVIEW.md instructions — Reads review rules from the default branch for read-only checks. An incomplete read can't lower severity or hide findings.
+- Skill: Steward review only — Names the default-branch comparison when a Git-only review can't find a pull request, and can offer to commit and push the work after review, with approval.
+- **NEW:** Data: Ship command usage — Explains that Ship can open a pull request on GitHub but reviews the checked-out branch on other hosts, where a watch needs a pushed branch.
+- **NEW:** Data: Ship new pull request commit and push terms — Explains when Ship leaves out files that can run code or set rules, when it uses a filename-only commit message, and that users commit first for public repositories.
+- **NEW:** Data: Ship initial push confirmation and interrupted commit and push status — Reports what Ship sent or skipped with approval for one run, and what may still be local or on GitHub when Ship can't finish.
+- **NEW:** Data: Ship commit contents mismatch refusal — Says nothing was pushed if the commit contains files Ship didn't list or if it can't verify the file list.
+- Data: Ship and steward built-in command name warning — Shows how to keep a conflicting custom command by disabling the built-ins, and clarifies that Ship's automatic commit and push are for GitHub.
+- Skill: Steward Git-only watch startup and pass — Use Git logs to show unpushed commits and check for divergence before handing a rewritten branch back to the user.
+- Skill: Steward watch startup, rules, and pass steps — Run review fetches from the watched checkout, distinguish them from merge fetches, and verify the target against the remote before merging, by commit ID where required.
+- Skill: Steward watch rules and System Reminder: Steward unattended command refusals — Add a Remote Control alternative to typing the stop command, including when Claude has to hand back a refused unattended command.
+- **NEW:** System Reminder: Steward merge refusals for replace refs, grafts, and unreadable attributes — Leave merges to the user when replace refs or grafts can change the history Git sees, or a tracked `.gitattributes` can't be checked.
+- **NEW:** System Reminder: Steward stale merge target refusals — Tell Claude to fetch again and leave the merge to the user if the checkout still disagrees with the remote after three tries.
+- **NEW:** System Reminder: Steward nested repository and merge approval refusals — Hand off merges that would write into another repository or bypass a branch-specific approval prompt by merging a commit ID.
+- System Reminder: Steward merge changes execution settings — Distinguishes project review commands from other files Claude Code can load when explaining why a merge needs manual handling.
+- **NEW:** Tool Description: ReadCloudSession — Reads Claude's replies and turn status in the user's own cloud sessions, without showing their messages, tool activity, or subagent replies.
+- **NEW:** System Reminder: Verify files after a session restart — Carries the new-runner warning into process restarts: check unpushed work without triggering permission prompts and report what's missing or redone.
+- System Reminder: Compacted conversation history (both variants) — Say that a few tool calls following an answer or short message can stay in the conversation after compaction, without their results.
+- System Reminder: Cross-session message held after delivery check and Tool Description: SendMessage cross-session guidance — Warn that follow-up notices can be hours late, and that busy teammates or team leads may not see an inbox delivery until their turn ends.
+- **NEW:** System Prompt: Connected computer file tools — Explains which tools reach connected folders, that cloud files aren't on the user's computer, and that Claude should copy files there only when asked.
+- **NEW:** System Reminder: Upload and attachment refusals for protected session files — Explain why transcripts, saved tool output, and other private Claude Code files can't be shared this way, and tell Claude not to send copies.
+- **NEW:** System Reminder: macOS nested sandbox startup refusal — Points to a nested macOS sandbox as a likely cause of startup failure and leaves any settings changes to the user or administrator.
+- **NEW:** System Reminder: Project document rewrite refusal with local file — Shows current document text when a write is refused, and tells Claude to save the revised text to `local_path` before trying again.
+- **NEW:** System Reminder: Artifact deletion result — Explains that the link stops working and distinguishes a completed delete from an accepted erasure whose data may not be gone yet.
+- System Prompt: Artifact deck and design intake — Skips repeat intake after earlier questions were answered, skipped, or timed out. Asks for a missing subject on the same card as the look.
+- Tool Description: Artifact type discovery guidance — Allows an exception to asking which design system to use when choices are listed but none is marked as the default.
+- Skill: Artifact design page contract and Tool Description: Artifact publishing and update guidance — Require sideways galleries, carousels, and decks to use native scroll snapping, with Previous and Next buttons and left and right arrow keys.
+- Tool Description: Artifact action reference (both versions) — Can list an optional speech action in the main tool description and in the shorter wording used by the app.
+- Tool Description: SendUserFile — Adds a file-card variant that asks Claude to describe the file in its reply and set `display` only for certain images needed in their original format.
+- Data: Claude API reference (PHP) — Points Bedrock users to the skill's Bedrock notes and says Fable and Mythos aren't available through this PHP client.
+- Data: Claude Code gateway customer-routed inference protocol — Tells gateways to match the signature algorithm to the published signing key's curve; ES256 is still the only algorithm used to issue tokens today.
+- Data: Claude Code gateway protocol — Documents a machine-readable spend-cap error for Claude Desktop and limits it to a user's own cap, leaving it out for group caps or failed limit lookups.
+- **NEW:** Data: SDK stream-json timestamps and local command output — Document when the CLI wrote a message to stdout and how clients can tell that a user-role message is command output, not a new prompt.
+- **NEW:** Data: Desktop MCP servers refused by app settings — Lists MCP servers blocked only by Claude Desktop's own `deniedMcpServers` rules for sessions started by its Code tab.
+- **NEW:** Data: SDK subagent waiting status and auto-mode warnings — Distinguish a subagent waiting on its own agents from one that's finished, and tell clients to track safety warnings by run rather than by task.
+- **NEW:** Data: SDK prompt-screening updates — Flags plugin loads or reloads that can change how a typed prompt is recorded, matching the `prompts_screened_v1` startup capability.
+- **NEW:** Data: SDK plan-mode permission and ask reason fields — Explain when a host may reuse a grant in plan mode with the user's agreement, and why hooks or settings can still require an ask.
+- **NEW:** Data: SDK nonblocking MCP startup — Documents replies that list servers still connecting, a short wait before the next turn, and exceptions for permission hooks and unattended runs.
+- **NEW:** Data: SDK `ui_view` request — Documents how a plugin's button handler can open or close an agent transcript in a headless session, on a client that opts in.
+- Data: MCP call check_permissions field — Explains that a post-tool hook can hold back a result by blocking, timing out, or failing, even though the MCP tool already ran.
+- Data: SDK API error kind and `api_error_params` fields — Distinguish server certificate failures from missing or invalid client certificates, request timeouts from idle streams, and unexpected successful replies by body type.
+- Data: SDK API error kind and `api_error_params` fields — Explain refusals when the sign-in doesn't match the session's owner record, and document a launcher helper field for an authentication failure without a typed kind.
+- Data: SDK can_use_tool decision_reason_code field — Adds reasons for plan mode asking without a safety verdict, first use of Workflow in Desktop, and shell commands that could delete top-level paths.
+- Data: SDK get_settings additionalDirectoryConfigRootsWithheld field — Covers settings that didn't apply at startup or through flags, as well as rejected updates that leave added folders without configuration.
+- Data: SDK initialize MCP manifest fields — Document that interactive Cowork tasks started in Claude in Chrome's side panel can also use MCP manifests when the usual checks pass.
+- Data: SDK read_file and workspace diff root ID fields — Document that diff root IDs can survive restarts and are shared by sessions using the same configuration file; stale IDs need a fresh diff.
+- Data: SDK turn handoff required rewind request ID field — Notes that a later worker can confirm a previously saved rewind without returning the same timing or lists of what was cut.
+- Data: SDK ui_render component and props fields — Document plugin-drawn command labels for a local Desktop host, with a marker for plugin output and the command name shown when it differs.
+- Data: Structured tool output field schema and tool result display metadata field — Document which data survives a plugin rewrite, when hosts must hide extra file context, and how to read call-end status after a restart.
+- Data: VCS state changed event schema — Clarifies that a merge or rebase without a readable ref still emits a change event without appearing in the tool result's Git metadata.
+- **REMOVED:** Data: SDK ui_invalidate event — The separate event description drops out. The instances field still explains redraws, now including affected views after plugin invalidation over a remote connection.
+- **REMOVED:** System Reminder: Session moved to new runner resume prompt — The new restart reminder covers missing work but doesn't carry over the old advice about retrying a tool call interrupted by a lost runner.
+- **REMOVED:** System Reminder: Artifact publish unreadable existing files refusal — The standalone refusal drops out; the separate force-overwrite guidance still requires explicit permission to discard a specific version.
+- **REMOVED:** Data: Working tree upload refusal for nested repositories — The old upload warning drops out; Steward's new nested repository warning applies to merges, not to working tree uploads.
+- **REMOVED:** System Reminder: Cloud sandbox sustained CPU limit stop — The standalone notice explaining why prolonged high CPU use stops shell commands drops out. That doesn't show the limit changed.
+- **REMOVED:** System Prompt: Agent proxy service unit setup — The separate instructions for installing and setting the unit's shutdown timeout drop out; the self-hosted runner setup prompt remains.
+- **REMOVED:** System Reminder: Earlier memory attachments removed — The standalone warning not to rely on earlier copies of detached memory files no longer appears in the extracted set.
+
 # [2.1.332](https://github.com/Piebald-AI/claude-code-system-prompts/commit/73fc4aa)
 
 _+4,554 tokens_
