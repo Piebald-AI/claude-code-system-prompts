@@ -1,7 +1,7 @@
 <!--
 name: "Data: Self-hosted runner orchestrator command help"
 description: "Documents self-hosted runner orchestrator connection, hook, SCM connector, runtime, health, and debug command-line options"
-ccVersion: "2.1.334"
+ccVersion: "2.1.335"
 variables:
   - "DEFAULT_SELF_HOSTED_RUNNER_API_URL"
   - "DEFAULT_HOOK_CONCURRENCY"
@@ -75,6 +75,9 @@ Runtime:
                               each runner, as it would the variable); checked here as the runners
                               check it. The flag wins over the variable when both are set.
                               [env: SELF_HOSTED_RUNNER_AGENT_PROXY_URL]
+  --no-agent-proxy-session-tokens
+                              The runners' option of that name, passed to the hook the same way.
+                              [env: SELF_HOSTED_RUNNER_NO_AGENT_PROXY_SESSION_TOKENS=1]
 
 Debug:
   --debug-dir <path>          DEV ONLY — writes each work-order JWT + decoded JSON + hook stderr to

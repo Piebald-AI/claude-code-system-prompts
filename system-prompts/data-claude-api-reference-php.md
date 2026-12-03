@@ -1,7 +1,7 @@
 <!--
 name: "Data: Claude API reference — PHP"
 description: "PHP SDK reference"
-ccVersion: "2.1.333"
+ccVersion: "2.1.335"
 -->
 # Claude API - PHP
 
@@ -171,12 +171,12 @@ if ($message->stopReason === 'refusal' && $message->stopDetails !== null) {
 
 ## Error Type
 
-`APIStatusException` exposes a `->type` property for programmatic error classification:
+`APIStatusException` exposes `getType()` (1.5.0+) for programmatic error classification:
 
 ```php
 try {
     $client->messages->create(...);
 } catch (\Anthropic\Core\Exceptions\APIStatusException $e) {
-    echo $e->type?->value;  // "rate_limit_error", "overloaded_error", etc.
+    echo $e->getType();  // "rate_limit_error", "overloaded_error", etc.
 }
 ```

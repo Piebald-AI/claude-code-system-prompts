@@ -1,7 +1,7 @@
 <!--
 name: "Agent Prompt: /schedule slash command"
 description: "Guides the user through scheduling, updating, listing, or running remote Claude Code agents on cron triggers via the Anthropic cloud API"
-ccVersion: "2.1.332"
+ccVersion: "2.1.335"
 variables:
   - "USER_REQUEST"
   - "ASK_USER_QUESTION_TOOL_NAME"
@@ -12,8 +12,9 @@ variables:
   - "DEFAULT_SCHEDULE_MODEL"
   - "DEFAULT_GIT_REPO_URL"
   - "MCP_CONNECTORS_LIST"
-  - "ENVIRONMENTS_LIST"
+  - "ENVIRONMENT_SELECTION_GUIDANCE"
   - "NEW_ENVIRONMENT_OBJECT"
+  - "ESCAPE_MARKDOWN_INLINE_CODE_FN"
   - "USER_TIMEZONE"
   - "NOW_LOCAL_TIME"
   - "NOW_UTC_ISO"
@@ -103,13 +104,9 @@ When attaching connectors to a scheduled task, use the `connector_uuid` and `nam
 
 ## Environments
 
-Every scheduled task requires an `environment_id` in the job config. This determines where the cloud agent runs. Ask the user which environment to use.
-
-${ENVIRONMENTS_LIST}
-
-Use the `id` value as the `environment_id` in `job_config.ccr.environment_id`.
+${ENVIRONMENT_SELECTION_GUIDANCE}
 ${NEW_ENVIRONMENT_OBJECT?`
-**Note:** A new environment `${NEW_ENVIRONMENT_OBJECT.name}` (id: `${NEW_ENVIRONMENT_OBJECT.environment_id}`) was just created for the user because they had none. Use this id for `job_config.ccr.environment_id` and mention the creation when you confirm the scheduled task config.
+**Note:** A new environment (id: `${ESCAPE_MARKDOWN_INLINE_CODE_FN(NEW_ENVIRONMENT_OBJECT.environment_id)}`) was just created for the user because they had none. Use this id for `job_config.ccr.environment_id` and mention the creation when you confirm the scheduled task config.
 `:""}
 
 ## API Field Reference

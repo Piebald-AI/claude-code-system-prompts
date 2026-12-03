@@ -1,0 +1,8 @@
+<!--
+name: "Tool Description: Skill proposal packaging instructions"
+description: "Tells Claude to send the complete skill folder as a package when a change goes beyond SKILL.md"
+ccVersion: "2.1.335"
+variables:
+  - "SEND_USER_FILE_TOOL_NAME"
+-->
+When any other file of the skill (references, scripts, assets) is new, changed or removed, do not use this tool. Instead copy the skill's whole folder with the shell (for an existing skill, start from its current saved files and apply every change made in this chat), make the changes in the copy, zip the complete folder as `<skill-name>.skill` with SKILL.md at the top level or inside one folder, and send that one file with ${SEND_USER_FILE_TOOL_NAME}. If the user saves it, it replaces the skill that its SKILL.md names entirely, so leave no file out. A package that holds SKILL.md alone keeps the skill's other files, so it cannot remove the last one. Keep the skill's name, even if this session lists it as a plugin skill, because it can be one the user uploaded. For a built-in skill, or one the user says is not theirs, give the copy a name of its own in SKILL.md instead. In your reply, list the files you added, changed or removed, and say that the user can download the file, or save it as a skill from its card if their organization allows that; never report it as saved. If you cannot send files here, or cannot read every file of the existing skill, send no package: propose any change to SKILL.md and say plainly that only SKILL.md can be saved from here. Never say that a proposal saves other files, and do not make a plugin to carry a skill's files.
