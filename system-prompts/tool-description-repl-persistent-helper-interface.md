@@ -1,7 +1,7 @@
 <!--
 name: "Tool Description: REPL persistent helper interface"
 description: "Describes the persistent JavaScript helper interface, batching costs, returned and logged output, asynchronous execution and generated helper and tool declarations"
-ccVersion: "2.1.333"
+ccVersion: "2.1.334"
 variables:
   - "REPL_TOOL_ACCESS_GUIDANCE_BLOCK"
   - "REPL_CALL_COST_GUIDANCE"
@@ -29,7 +29,7 @@ A script's output is its last expression's value plus anything it `self.log(...)
 To keep a long output out of your context, return `preview(out)` or `preview(out, 2000)` instead of the output itself: it gives the first characters, and when `out` is an awaited `$` result (not its `.text()` string) whose output the shell tool saved to a file, it starts with the output's size and the file's path.
 ${REPL_OUTPUT_DELIVERY_GUIDANCE_BLOCK}${REPL_PERMISSION_MODE_TIMEOUT_NOTE}${REPL_BACKGROUND_COMMAND_TIMEOUT_NOTE}
 ${REPL_BATCHED_OPERATIONS_EXAMPLE}## Declarations
-${await BUILD_REPL_HELPER_DECLARATIONS_FN({agent:O,isBash:E,asyncLane:v,mcpThrows:m,tools:FORMAT_REPL_TOOL_TYPE_DECLARATIONS_FN(REPL_TOOL_SCHEMA_ENTRIES),unavailable:Ie})}
+${await BUILD_REPL_HELPER_DECLARATIONS_FN({agent:!1,isBash:E,asyncLane:R,mcpThrows:m,tools:FORMAT_REPL_TOOL_TYPE_DECLARATIONS_FN(REPL_TOOL_SCHEMA_ENTRIES),unavailable:Me})}
 ${GIT_WORKFLOW_GUIDANCE_BLOCK?`
 ${GIT_WORKFLOW_GUIDANCE_BLOCK}
 `:""}

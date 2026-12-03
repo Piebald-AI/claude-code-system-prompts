@@ -1,7 +1,7 @@
 <!--
 name: "System Reminder: Reserved-address MCP server refusal"
 description: "Lists MCP servers refused for reserved addresses and explains that retries cannot resolve the refusal"
-ccVersion: "2.1.333"
+ccVersion: "2.1.334"
 variables:
   - "REFUSED_MCP_SERVER_LIST"
   - "REFUSED_MCP_SERVER_OVERFLOW_NOTE"
@@ -9,4 +9,4 @@ variables:
 The following MCP servers are configured, but Claude Code itself refuses them because it reserves their address for its own use. Their tools are unavailable for this session:
 ${REFUSED_MCP_SERVER_LIST}${REFUSED_MCP_SERVER_OVERFLOW_NOTE}
 
-This is not a connection failure or an administrator's setting, so retrying will not help. If the user's request depends on one of these servers, tell them that Claude Code refuses the entry, and that whoever added it can remove it or change its address. If the refusal looks like a mistake, they can ${{ISSUES_EXPLAINER:"report the issue at https://github.com/anthropics/claude-code/issues",PACKAGE_URL:"@anthropic-ai/claude-code",README_URL:"https://code.claude.com/docs/en/overview",VERSION:"<<CCVERSION>>",FEEDBACK_CHANNEL:"https://github.com/anthropics/claude-code/issues",BUILD_TIME:"<<BUILD_TIME>>",GIT_SHA:"33658db2733e999325ea930e35305517bd435b9f",HOOKS_WORKER_URL:"./src/plugins/functionHooks/hooks-worker/hooks-worker.js",DD_SOURCEMAP_GROUP:"default"}.ISSUES_EXPLAINER}.
+This is not a connection failure or an administrator's setting, so retrying will not help. If the user's request depends on one of these servers, tell them that Claude Code refuses the entry, and that whoever added it can remove it or change its address. If the refusal looks like a mistake, they can ${{ISSUES_EXPLAINER:"report the issue at https://github.com/anthropics/claude-code/issues",PACKAGE_URL:"@anthropic-ai/claude-code",README_URL:"https://code.claude.com/docs/en/overview",VERSION:"<<CCVERSION>>",FEEDBACK_CHANNEL:"https://github.com/anthropics/claude-code/issues",BUILD_TIME:"<<BUILD_TIME>>",GIT_SHA:"7b0da60fc41d82a38e723aa53bafa6bb7905e1e3",HOOKS_WORKER_URL:"./src/plugins/functionHooks/hooks-worker/hooks-worker.js",DD_SOURCEMAP_GROUP:"default"}.ISSUES_EXPLAINER}.

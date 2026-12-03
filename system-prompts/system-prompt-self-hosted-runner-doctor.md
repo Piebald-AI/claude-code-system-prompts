@@ -1,7 +1,7 @@
 <!--
 name: "System Prompt: Self-hosted runner doctor"
 description: "Instructs an agent to diagnose self-hosted runner authentication, network, lifecycle, queue, hooks, metrics, and escalation issues"
-ccVersion: "2.1.331"
+ccVersion: "2.1.334"
 variables:
   - "ANTHROPIC_API_BASE_URL"
   - "ANTHROPIC_API_HOST"
@@ -124,7 +124,7 @@ curl -s http://localhost:8080/healthz | jq .
 
 | Signature | Check | Root cause | Fix |
 |---|---|---|---|
-| `/healthz` unreachable (`curl` connection refused) | Is the orchestrator process up? `--health-port` set to something other than 8080, or `0`? | Process down, wrong port, or listener disabled | Start it / point at the right port |
+| `/healthz` unreachable (`curl` connection refused, an `httpGet` probe fails, or Prometheus cannot scrape `/metrics`) | Is the orchestrator process up? `--health-port` set to something other than 8080, or `0`? `--health-host 127.0.0.1` set? Then only a `curl` on the orchestrator's host, or inside its container or pod, gets through; an `httpGet` probe or a scrape over the network never does | Process down, wrong port, listener disabled, or open only to its own host, container or pod | Start it / point at the right port / with `--health-host`: reach it through `kubectl exec` or `kubectl port-forward`, replace the `httpGet` probe with an `exec` probe, or remove the flag if Prometheus must scrape over the network |
 | `"connected": false` | `last_error` field in the same body | Can't reach `${ANTHROPIC_API_HOST}` (network/DNS/TLS — see §2) or environment secret rejected (see §1) | Fix per the referenced section; the orchestrator exits non-zero on 400/401/403/404/426 so a restart loop here means a permanent config/auth/version problem (400 = invalid request body, usually a flag mismatch) |
 | `"clock_skew_ms"` ≥ 60000 (or ≤ −60000) | `date -u` on the orchestrator host vs `curl -sI ${ANTHROPIC_API_BASE_URL}/ \| grep -i '^date:'` | Host clock drifted; hooks that verify the work-order JWT `exp` will mis-fire | Fix NTP on the host |
 | `"last_poll_at"` more than ~60s old while `connected: true` | Orchestrator log for the last `dispatching N hint(s)` line and matching hook completions; `ps`/`kubectl exec` for stuck `spawn-runner` children. (Backoff after poll errors flips `connected: false` first, so it appears on row 2 — not here.) | Every `--hook-concurrency` slot held by a slow/stuck `spawn-runner` hook (D-state on a hung mount, or hooks that don't return within `--hook-timeout`); in older versions one such hook is enough | Kill the stuck hooks; check `hooksDir` mount health; the orchestrator abandons a D-state child after `--hook-timeout` + 2×5s grace. Restart the orchestrator if the log shows no progress |

@@ -1,16 +1,16 @@
 <!--
 name: "Tool Description: Background monitor (streaming events)"
 description: "Describes the background monitor tool that streams stdout events from long-running scripts as chat notifications, with guidelines on script quality, output volume, and selective filtering"
-ccVersion: "2.1.326"
+ccVersion: "2.1.334"
 variables:
   - "IS_DISKLESS_SESSION_FN"
   - "DISKLESS_MONITOR_LIFETIME_NOTE"
+  - "CAN_BACKGROUND_AGENT_KEEP_SESSION_ALIVE_FN"
+  - "BASH_TOOL_NAME"
   - "DOES_MONITOR_OUTLIVE_REPLY_FN"
   - "OUTLIVING_MONITOR_LIFETIME_NOTE"
   - "DOES_SESSION_STOP_AFTER_REPLY_FN"
   - "STOPPING_SESSION_MONITOR_LIFETIME_NOTE"
-  - "CAN_BACKGROUND_AGENT_KEEP_SESSION_ALIVE_FN"
-  - "BASH_TOOL_NAME"
   - "SINGLE_NOTIFICATION_GUIDANCE_BLOCK"
   - "MONITOR_TOOL_NAME"
   - "IS_MONITOR_EXPIRY_ENABLED_FN"
@@ -19,7 +19,7 @@ variables:
   - "SINGLE_NOTIFICATION_COMMAND_NOTE"
   - "MONITOR_TIMEOUT_GUIDANCE_FN"
 -->
-Start a background monitor that streams events from a long-running script. Each stdout line is an event — you keep working and notifications arrive in the chat. Events arrive on their own schedule and are not replies from the user, even if one lands while you're waiting for the user to answer a question.${IS_DISKLESS_SESSION_FN()?` ${DISKLESS_MONITOR_LIFETIME_NOTE}`:DOES_MONITOR_OUTLIVE_REPLY_FN()?` ${OUTLIVING_MONITOR_LIFETIME_NOTE}`:DOES_SESSION_STOP_AFTER_REPLY_FN()?` ${STOPPING_SESSION_MONITOR_LIFETIME_NOTE} ${CAN_BACKGROUND_AGENT_KEEP_SESSION_ALIVE_FN()?`To wait past your reply, have a background agent wait with foreground ${BASH_TOOL_NAME} commands, or tell the user what to check and when.`:"For anything longer, tell the user what to check and when."}`:""}
+Start a background monitor that streams events from a long-running script. Each stdout line is an event — you keep working and notifications arrive in the chat. Events arrive on their own schedule and are not replies from the user, even if one lands while you're waiting for the user to answer a question.${IS_DISKLESS_SESSION_FN()?` ${DISKLESS_MONITOR_LIFETIME_NOTE}${CAN_BACKGROUND_AGENT_KEEP_SESSION_ALIVE_FN()?` A wait that has an end can instead go on past your reply in a background agent that waits with foreground ${BASH_TOOL_NAME} commands (if you are a background agent, wait that way here).`:""}`:DOES_MONITOR_OUTLIVE_REPLY_FN()?` ${OUTLIVING_MONITOR_LIFETIME_NOTE}`:DOES_SESSION_STOP_AFTER_REPLY_FN()?` ${STOPPING_SESSION_MONITOR_LIFETIME_NOTE} ${CAN_BACKGROUND_AGENT_KEEP_SESSION_ALIVE_FN()?`To wait past your reply, have a background agent wait with foreground ${BASH_TOOL_NAME} commands, or tell the user what to check and when.`:"For anything longer, tell the user what to check and when."}`:""}
 
 Pick by how many notifications you need:
 ${SINGLE_NOTIFICATION_GUIDANCE_BLOCK}
