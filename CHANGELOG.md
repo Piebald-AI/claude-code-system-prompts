@@ -4,6 +4,41 @@ Note: Only use **NEW:** for entirely new prompt files, NOT for new additions/sec
 
 ### Claude Code System Prompts Changelog
 
+# [2.1.335](https://github.com/Piebald-AI/claude-code-system-prompts/commit/81bcf5c)
+
+_+446 tokens_
+
+- Agent Prompt: App task list end-of-turn check (both variants) — Requires checking work when the task asks for it, and treats a draft as unfinished when a task calls for an outside action.
+- Agent Prompt: /schedule slash command — Moves environment selection into its own guidance and shows the ID, rather than the name and ID, for a newly created environment.
+- Data: Claude API reference (PHP) — Updates the error example to use `APIStatusException::getType()` from SDK 1.5.0 onward instead of the `type` property.
+- Data: SDK api_error_params field — Adds the `largest_part` parameter for errors where automatic compaction repeatedly fails to make enough room.
+- Data: SDK set_model error and success response fields — Clarify that an update for a running turn may follow the answer, dropping the claim that it may come before.
+- Data: SDK stream event owed rows field — Describes `project_doc_reads` as recording a change to Project documents rather than Claude Code's own read.
+- Data: SDK task_updated review_warning field — Notes the exception to the server's omission rule for agents a client launches, whose warning has fixed text.
+- Data: Self-hosted runner orchestrator command help — Documents the option to pass the runner's request to omit agent proxy session tokens through to the hook.
+- Data: Self-hosted runner session metrics help — Clarifies when stale or already-ended sessions count as drops rather than child exits or failures reported to the server.
+- Skill: Computer-use MCP — Supplies the bulk ToolSearch result limit from the session instead of hard-coding 30 in the example.
+- Skill: Design-sync Artifacts MCP call instructions — Use bulk file reads when offered, or assemble the file in order from paged responses when reading one path at a time.
+- System Prompt: Saving skills via file delivery and System Prompt: Skill save permission note — Distinguish delivering a file from saving a skill, and explain that saving depends on the user's app as well as organization settings.
+- System Prompt: Saving skills via review proposals and Tool Description: Skill proposal rendering — Limit proposals to `SKILL.md` and separate them from changes that need delivery as a complete skill package.
+- System Reminder: Browser extension not connected (mobile) and System Reminder: Remote Chrome browser extension not connected — Give likely reasons Chrome can't be reached and clarify what the user should check before retrying.
+- Tool Description: Plugin organization submission and replacement — Reports a rate-limit wait and tells Claude not to retry either the same plugin or another one before the wait ends.
+- **NEW:** Data: MCP hook managed server setup guidance — Gives administrators supported ways to set up an MCP server that answers an organization's hook and warns about side effects of the managed file option.
+- **NEW:** Data: Scheduled task runner target selection — Lets the user choose a hosted environment or a named self-hosted pool, without assuming the pool has Anthropic's cloud protections.
+- **NEW:** Data: SDK interrupt response turn field — Distinguishes a Stop that interrupted a turn, found it idle, or left it running because it didn't cover the current message.
+- **NEW:** Data: SDK Remote Control current_model field — Reports the running session's model at connect time so Remote Control clients can match it rather than switching it to their own default.
+- **NEW:** Data: SendUserFile linked copy tool unavailable — Explains what wasn't sent, when other files can go through, and how a cloud file can be sent without a linked computer.
+- **NEW:** Skill: Claude API preferred local authentication instructions — Prefer Claude Console browser sign-in for local API use, and warn that an expired Claude Code login can switch the session to Console billing.
+- **NEW:** Skill: Steward stop over Remote Control — Treats the user's own remote stop message as a request to end the watch without removing its limits.
+- **NEW:** System Prompt: Background command session wait window — Explains how long a background command can wake the session after a reply and when the user won't hear its result until they return.
+- **NEW:** System Prompt: MCP tools missing under managed settings — Tells Claude to name possible policy blocks rather than saying tools are still connecting or starting another thread with the same limits.
+- **NEW:** System Reminder: Claude in Chrome organization mismatch and Chrome extension connection failed across organizations — Tell the user to switch organizations in Chrome before retrying, without asking them to reinstall the extension.
+- **NEW:** System Reminder: Selected remote Chrome browser unreachable — Tells Claude how to explain a failure to reach the selected browser and offer alternatives if a retry isn't useful.
+- **NEW:** Tool Description: Skill proposal packaging instructions — Tells Claude to send the complete skill folder when changing files other than `SKILL.md`, so the saved package doesn't lose files the user still needs.
+- **REMOVED:** Data: Managed Agents quickstart — Bug hunter — Removes the bug-hunter quickstart from the extracted reference prompts.
+- **REMOVED:** Skill: Claude API deprecated or retired models notice — Removes the separate prompt that summarized retiring models found in the project and suggested replacements.
+- **REMOVED:** System Reminder: BrowserBatch outside auto mode refusal (navigate first) — Removes the separate refusal text that described allowing a leading navigation to an approved site.
+
 # [2.1.334](https://github.com/Piebald-AI/claude-code-system-prompts/commit/f9a2f7b)
 
 _+5,302 tokens_
