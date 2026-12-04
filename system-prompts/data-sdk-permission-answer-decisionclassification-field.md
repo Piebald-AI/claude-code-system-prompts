@@ -1,0 +1,6 @@
+<!--
+name: "Data: SDK permission answer decisionClassification field"
+description: "Tells a host how to distinguish a user's permission answer from a rule or mode that decided without asking them"
+ccVersion: "2.1.336"
+-->
+Who decided this permission answer, for telemetry and for the call's stored record. SDK hosts that prompt users (desktop apps, IDEs) should set this to reflect what actually happened: user_temporary for allow-once, user_permanent for always-allow (both the click and later cache hits), user_reject for deny, config for an allow or a deny that the host decided by itself (a mode, a policy, a rule that no person's answer made) with nobody asked; the call's stored record then says that no person answered it, so an allow no longer counts as a sign that a person is present (interrupted sub-agents may then resume unasked); a deny still counts as such a sign. Only the program that launched this process can say config, over its own pipe or by the permission prompt tool that it named: on an answer that came over the session service (Remote Control, a cloud session, a chat) it is ignored. If unset, the CLI infers conservatively (temporary for allow, reject for deny). The vocabulary matches tool_decision OTel events (monitoring-usage docs).
