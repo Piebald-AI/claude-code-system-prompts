@@ -1,0 +1,6 @@
+<!--
+name: "Data: SDK get_workspace_diff liveReply field"
+description: "Documents how to request a live workspace diff reply for connected clients without saving it to session history"
+ccVersion: "2.1.337"
+-->
+@internal When true, the success reply goes only to the clients attached at that moment, as a control_response marked live_only: true on the session's unsequenced event stream, is not stored with the session's events, and is cut to about 56 KiB (see `next`). One sent while the client's stream is down is lost: ask again with the same `from`. Send it only to a worker that lists the capability `workspace_diff_live_reply_v1`, in its reply to initialize or its system/init. If it is too large even with no text, the reply is the live-only error `The reply is too large to be sent without storing it` (error_code reply_too_large); every other error reply is stored, in fixed words. On a CLI that has this field, a session that does not list the capability refuses the request as unsupported, and so does every session for a value that is neither true nor false. A CLI that drives a cloud session for a stdio host passes the request on, and writes the reply to that host unmarked, and an error without its error_code. A CLI that predates this field ignores it: its reply is whole, stored and without `next`.

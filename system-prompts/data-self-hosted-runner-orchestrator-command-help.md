@@ -1,7 +1,7 @@
 <!--
 name: "Data: Self-hosted runner orchestrator command help"
 description: "Documents self-hosted runner orchestrator connection, hook, SCM connector, runtime, health, and debug command-line options"
-ccVersion: "2.1.335"
+ccVersion: "2.1.337"
 variables:
   - "DEFAULT_SELF_HOSTED_RUNNER_API_URL"
   - "DEFAULT_HOOK_CONCURRENCY"
@@ -66,8 +66,9 @@ Runtime:
   --health-port <port>        Port for /healthz HTTP listener (default: ${DEFAULT_HEALTH_PORT}). 0 disables.
                               ALWAYS returns 200 (liveness). Body carries connected/last_*/queue_counts/warm_hints_dispatched
                               for readiness/alerting. [env: SELF_HOSTED_RUNNER_HEALTH_PORT]
-  --health-host 127.0.0.1     Let only this host (or pod) open /healthz and /metrics, which ask for
-                              no password. No other value is accepted. Default: every network
+  --health-host 127.0.0.1     Serve /healthz and /metrics, which ask for no password, on 127.0.0.1
+                              only. Whatever shares this host's (or pod's) loopback interface can
+                              still read them. No other value is accepted. Default: every network
                               interface, as probes and Prometheus over the network need.
   --log-level <level>         Log level: info or debug (default: info)
   --agent-proxy-url <url>     Agent proxy for the runners the spawn-runner hook starts. Passed to the

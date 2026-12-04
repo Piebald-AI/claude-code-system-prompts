@@ -1,7 +1,7 @@
 <!--
 name: "Data: Claude API reference — Ruby"
 description: "Ruby SDK reference including installation, client initialization, basic requests, streaming, and beta tool runner"
-ccVersion: "2.1.321"
+ccVersion: "2.1.337"
 -->
 # Claude API - Ruby
 
@@ -24,6 +24,8 @@ client = Anthropic::Client.new
 # Explicit API key
 client = Anthropic::Client.new(api_key: "your-api-key")
 ```
+
+A key that isn't scoped to one workspace must name one: pass `workspace_id: "wrkspc_..."` on each `create`.
 
 ---
 

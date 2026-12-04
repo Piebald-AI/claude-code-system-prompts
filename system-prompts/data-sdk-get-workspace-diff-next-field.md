@@ -1,0 +1,6 @@
+<!--
+name: "Data: SDK get_workspace_diff next field"
+description: "Explains how clients continue a live workspace diff and check that replies can be joined"
+ccVersion: "2.1.337"
+-->
+In every live success reply (the request's `liveReply`) and in no other. The number of the first text that was left for another request, always past the request's `from`; null when none is left or `diff` is null. For row i of `perFileStats`, counted from 0, the `uncommittedHunks` text is number 2i and the `hunks` text 2i + 1. Whole texts are sent in that order, up to the first that does not fit this reply but would fit one by itself; a text too large for any reply is passed over and never sent. Each request diffs the workspace anew, so send one at a time, limit their number, and join a reply only if it equals the first in `stats`, `perFileStats`, `omitted`, `restricted`, `source`, `rootId` and the path and counts of each `uncommittedHunks` entry: add its `hunks`, and fill the empty `uncommittedHunks` entries. The joined `skippedLarge` is the first reply's, less the paths that came in `hunks` later; the joined `lineCapped` is the union. At a reply that differs, stop or start again without `from`; one that is equal does not prove that no file changed.

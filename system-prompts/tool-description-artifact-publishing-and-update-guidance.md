@@ -1,7 +1,7 @@
 <!--
 name: "Tool Description: Artifact publishing and update guidance"
 description: "Provides Artifact lookup, update, ownership, watch, content-safety, self-containment, responsive design, theme, favicon, and anti-impersonation requirements"
-ccVersion: "2.1.333"
+ccVersion: "2.1.337"
 variables:
   - "ARTIFACT_EXTERNAL_RESOURCE_ALLOWLIST"
   - "ARTIFACT_CAPABILITIES_SKILL_NAME"
@@ -16,6 +16,12 @@ ${ARTIFACT_EXTERNAL_RESOURCE_ALLOWLIST} **How to load a library**: `<script src=
 **Browser storage**: `localStorage` (also `sessionStorage` and IndexedDB) works, but each artifact has its own origin and the data lives only in that viewer's browser — it survives republishes to the same URL and never reaches other viewers, other devices, or Claude. It can come back empty or the accessor can throw (a private window, cleared or blocked site data, previews or thumbnail capture), so wrap every read and write in try/catch and render the page correctly without it. Use it only for per-viewer conveniences (a remembered tab or filter, a collapsed section, an unsent draft), never for state that must persist reliably, be shared between viewers, or be read back by Claude — state like that belongs in a runtime capability when this user has one: load the `${ARTIFACT_CAPABILITIES_SKILL_NAME}` skill before writing the page.
 
 **Size**: The rendered page must be ${MAX_ARTIFACT_BYTES/1024/1024}MB or smaller, and embedded data: URIs count toward that. Put any dataset over about 100KB beside the page as a .csv file, or a .json file of one array with a record per line, and `fetch()` it by relative URL, since whoever changes the page next usually reads all its HTML.
+
+**What people outside the organization cannot open**: Each file of a version is reviewed for sharing outside the owner's organization. The review runs after publishing, so a successful publish doesn't mean people outside can open the version. If one file can't be reviewed, no one outside that organization can open the version, by invitation or public link. People inside still can. To fix it, change or remove the file and publish again. A file stays in the version until it's removed, even if the page stops using it. If the page is shared at an earlier version, viewers stay on it until the owner moves the shared version forward from the page's share menu on claude.ai. Files that can't be reviewed include:
+
+- A file that embeds several hundred different data: URIs. The limit is per file, and few pages come near it. To stay under it, embed far fewer. Where the Artifact tool has a `files` parameter, you can instead move some images into files of their own or spread them over several files.
+- Media in a format such as AVIF, HEIC, or M4A: use JPEG, PNG, GIF, or WebP for images, MP4 or WebM for video, and MP3 or WAV for audio.
+- An HTML document with a `<head>` tag held in an attribute, such as `<iframe srcdoc>`. Where the Artifact tool has a `files` parameter, give the inner page its own file and load it with `<iframe src>`.
 
 ${ARTIFACT_RESPONSIVE_DESIGN_GUIDANCE}
 

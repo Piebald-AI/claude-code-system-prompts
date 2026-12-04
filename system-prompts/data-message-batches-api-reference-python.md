@@ -1,7 +1,7 @@
 <!--
 name: "Data: Message Batches API reference — Python"
 description: "Python Batches API reference including batch creation, status polling, and result retrieval at 50% cost"
-ccVersion: "2.1.321"
+ccVersion: "2.1.337"
 -->
 # Message Batches API - Python
 
@@ -84,7 +84,8 @@ for result in client.messages.batches.results(message_batch.id):
             text = next((b.text for b in msg.content if b.type == "text"), "")
             print(f"[{result.custom_id}] {text[:100]}")
         case "errored":
-            if result.result.error.type == "invalid_request":
+            api_error = result.result.error.error
+            if api_error.type == "invalid_request_error":
                 print(f"[{result.custom_id}] Validation error - fix request and retry")
             else:
                 print(f"[{result.custom_id}] Server error - safe to retry")

@@ -1,13 +1,14 @@
 <!--
 name: "Skill: Workflow authoring reference"
 description: "Skill reference for authoring Workflow scripts, covering script persistence, metadata, agent hooks, isolation, concurrency, budgeting, quality patterns, and resume behavior"
-ccVersion: "2.1.331"
+ccVersion: "2.1.337"
 variables:
   - "WORKFLOW_SCRIPT_PATH_NOTE"
   - "SUBAGENT_MODEL_FORCE"
   - "GET_SUBAGENT_EFFORT_OVERRIDE_FN"
   - "IS_WORKING_COPY_ISOLATION_FN"
   - "WORKFLOW_GROUP_PREFIX"
+  - "WORKFLOW_AGENT_CONCURRENCY_GUIDANCE"
   - "MAX_WORKFLOW_ITEMS_PER_CALL"
 -->
 # Workflow authoring reference
@@ -82,7 +83,7 @@ Smell test: if you wrote
   const c = await parallel(b.map(...))
 that middle transform doesn't need the barrier. Rewrite as a pipeline with the transform inside a stage. When in doubt: pipeline.
 
-Concurrent agent() calls are capped at min(16, available CPUs - 2) per workflow — excess calls queue and run as slots free up. You can still pass 100 items to parallel()/pipeline() and they all complete; only ~10 run at any moment. Total agent count across a workflow's lifetime is capped at 1000 — a runaway-loop backstop set far above any real workflow. A single parallel()/pipeline() call accepts at most ${MAX_WORKFLOW_ITEMS_PER_CALL} items; passing more is an explicit error, not a silent truncation.
+${WORKFLOW_AGENT_CONCURRENCY_GUIDANCE} — excess calls queue and run as slots free up. You can pass more items than that to parallel()/pipeline() and they all complete. Total agent count across a workflow's lifetime is capped at 1000 — a runaway-loop backstop set far above any real workflow. A single parallel()/pipeline() call accepts at most ${MAX_WORKFLOW_ITEMS_PER_CALL} items; passing more is an explicit error, not a silent truncation.
 
 When a barrier IS correct — dedup across all findings before expensive verification:
   const all = await parallel(DIMENSIONS.map(d => () => agent(d.prompt, {schema: FINDINGS_SCHEMA})))

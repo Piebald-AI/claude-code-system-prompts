@@ -1,7 +1,7 @@
 <!--
 name: "Data: Claude API reference — PHP"
 description: "PHP SDK reference"
-ccVersion: "2.1.335"
+ccVersion: "2.1.337"
 -->
 # Claude API - PHP
 
@@ -10,7 +10,7 @@ ccVersion: "2.1.335"
 ## Installation
 
 ```bash
-composer require "anthropic-ai/sdk"
+composer require "anthropic-ai/sdk" "guzzlehttp/guzzle:^7"
 ```
 
 ## Client Initialization
@@ -21,6 +21,8 @@ use Anthropic\Client;
 // Reads ANTHROPIC_API_KEY from the environment, or another configured credential such as an `ant auth login` profile
 $client = new Client();
 ```
+
+Timeouts, retries, raw responses and headers, list paging: `php/claude-api/client-options.md`.
 
 ### Amazon Bedrock
 
@@ -40,9 +42,9 @@ For a model older than Claude 4.7, pin `anthropic-ai/sdk` to 0.x (`composer requ
 ```php
 use Anthropic\Vertex;
 
-// Constructor is private. Parameter is `location`, not `region`.
+// Needs `composer require google/auth`. Constructor is private.
 $client = Vertex\Client::fromEnvironment(
-    location: 'us-east5',
+    region: 'global',
     projectId: 'my-project-id',
 );
 ```

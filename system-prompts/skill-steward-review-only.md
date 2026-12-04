@@ -1,7 +1,7 @@
 <!--
 name: "Skill: Steward review only"
 description: "Sets the review target, says whether Claude may fix findings, and ends without starting a watch"
-ccVersion: "2.1.333"
+ccVersion: "2.1.337"
 variables:
   - "SHIP_LOCAL_COMMAND_NAME"
   - "COMMAND_LEADING_NOTE"
@@ -25,6 +25,9 @@ variables:
   - "LOOKUP_KIND_FIELD"
   - "REVIEW_TOOL_GUIDANCE"
   - "FETCH_BASE_COMMAND"
+  - "GET_PLATFORM_FN"
+  - "STRING_INCLUDES_METHOD"
+  - "DISABLE_GIT_HOOKS_ARGUMENT_FN"
   - "ASK_USER_QUESTION_TOOL_NAME"
   - "WATCH_ONLY_COMMAND_NAME"
   - "WATCH_BASE_REF_ARGUMENT"
@@ -40,7 +43,7 @@ ${COMMAND_LEADING_NOTE}${REVIEW_DISPLAY?.REVIEW_IN_ROW_FIELD===!0?`${PRIOR_COMMA
 ${HOSTED_AGENT_TAKEOVER===void 0&&WATCH_START_REFUSAL===void 0&&!(PULL_REQUEST_LOOKUP?.LOOKUP_KIND_FIELD==="unknown"&&(PULL_REQUEST_LOOKUP.forge==="git"||PULL_REQUEST_LOOKUP.isOddlyNamed===!0))?"":`
 The commands in that paragraph are the user's to run, not yours.
 `}
-${REVIEW_TOOL_GUIDANCE} TARGET is ${PULL_REQUEST_LOOKUP?.LOOKUP_KIND_FIELD==="not_yours"?``${PULL_REQUEST_LOOKUP.pr}``:PULL_REQUEST_LOOKUP?.LOOKUP_KIND_FIELD==="yours"?``${PULL_REQUEST_LOOKUP.binding.baseRemote}/${PULL_REQUEST_LOOKUP.binding.baseBranch}...HEAD plus uncommitted changes`, after `${FETCH_BASE_COMMAND}`, so `args: "${REVIEW_EFFORT} ${PULL_REQUEST_LOOKUP.binding.baseRemote}/${PULL_REQUEST_LOOKUP.binding.baseBranch}...HEAD plus uncommitted changes"`. Keep its last three words: without them the review skips what the user hasn't committed`:"`REMOTE/BASE...HEAD plus uncommitted changes`, after a `git fetch REMOTE BASE`: BASE is the default branch, and REMOTE the git remote that holds it. Keep its last three words: without them the review skips what the user hasn't committed"}. If there is nothing to review, say so and stop.
+${REVIEW_TOOL_GUIDANCE} TARGET is ${PULL_REQUEST_LOOKUP?.LOOKUP_KIND_FIELD==="not_yours"?``${PULL_REQUEST_LOOKUP.pr}``:PULL_REQUEST_LOOKUP?.LOOKUP_KIND_FIELD==="yours"?``${PULL_REQUEST_LOOKUP.binding.baseRemote}/${PULL_REQUEST_LOOKUP.binding.baseBranch}...HEAD plus uncommitted changes`, after `${FETCH_BASE_COMMAND}`, so `args: "${REVIEW_EFFORT} ${PULL_REQUEST_LOOKUP.binding.baseRemote}/${PULL_REQUEST_LOOKUP.binding.baseBranch}...HEAD plus uncommitted changes"`. Keep its last three words: without them the review skips what the user hasn't committed${GET_PLATFORM_FN()==="windows"&&FETCH_BASE_COMMAND?.STRING_INCLUDES_METHOD(DISABLE_GIT_HOOKS_ARGUMENT_FN())===!0?". If that fetch is refused or fails, don't fetch another way: say so, and review against the base as it stands here":""}`:"`REMOTE/BASE...HEAD plus uncommitted changes`, after a `git fetch REMOTE BASE`: BASE is the default branch, and REMOTE the git remote that holds it. Keep its last three words: without them the review skips what the user hasn't committed"}. If there is nothing to review, say so and stop.
 
 If the tool says that the review runs in the background, say so in one line and end your turn: the findings arrive by themselves. When they arrive, in whichever turn, check each one against the code and against what the change is for${PULL_REQUEST_LOOKUP?.LOOKUP_KIND_FIELD==="yours"&&PULL_REQUEST_LOOKUP.forge===void 0?` (`gh pr view ${PULL_REQUEST_LOOKUP.binding.pr} --json title,body` says)`:""}: the review would rather report a doubtful finding than miss a bug. ${MAY_FIX_FINDINGS?"Fix the real ones in the working tree, and every other place in the diff with the same fault.":MAY_RUN_REVIEWED_CODE?"Edit nothing.":"Edit nothing, and run none of its code, tests or installs."} Then list the findings, one line each: `path:line`, what is wrong, and ${MAY_FIX_FINDINGS?"whether you fixed it or why you left it":"how sure you are"}.${MAY_FIX_FINDINGS||!MAY_RUN_REVIEWED_CODE?"":" Then ask which of them the user wants fixed."}${PUSH_OFFER_REASON===void 0?"":`
 
