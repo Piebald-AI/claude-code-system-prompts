@@ -4,6 +4,46 @@ Note: Only use **NEW:** for entirely new prompt files, NOT for new additions/sec
 
 ### Claude Code System Prompts Changelog
 
+# [2.1.336](https://github.com/Piebald-AI/claude-code-system-prompts/commit/ae1a4d6)
+
+_+5,335 tokens_
+
+- Agent Prompt: /schedule slash command — Writes recurring times with an IANA time zone in `CRON_TZ` so they stay at the intended local hour when clocks change; one-time runs still use UTC.
+- Agent Prompt: Status line setup — Explains that the context percentage uses the automatic compaction window when there is one, and derives the remaining percentage from it.
+- Data: Allowed MCP servers setting — Explains when managed server lists also apply to local MCP servers added in Claude Desktop, and which setting controls where.
+- Data: Data visualization marks and anatomy — Keeps a bar's end label to one number and moves extra values, names, and notes to other parts of the chart.
+- Data: MCP server status error_code field — Adds a code for a Claude connector omitted under a managed deny rule, where reconnecting won't help.
+- Data: Organization sign-in and required Anthropic sign-in guidance — Adds `allowedAdminConsoleOrgUUIDs` beside `forceLoginOrgUUID` and clarifies that device policy controls which other sign-ins or API keys can be used.
+- Data: SDK API error kind field — Identifies a login that would replace a managed organization sign-in and tells SDK hosts not to open their own sign-in screen for it.
+- Data: SDK can_use_tool decision_reason_code field — Adds a reason for a file write held for a person's approval by a shell check.
+- Data: SDK startup failure reason codes — Covers missing or conflicting `additionalDirectories` initialization and tells hosts to offer a new sign-in, not a logout, after an organization sign-in expires.
+- Data: SDK summary_ends_in_waiting_note and task notification waiting_on_agents fields — Clarify how a client learns that Claude Code gave up trying to wake a subagent, even when no final report arrives.
+- Data: SDK ui_attach draws field — Adds `ClientFocus` for desktop clients that support focusing the indicated control when a pane is shown.
+- Data: Server classifier instruction file retry warning — Says retries can omit instruction text or user settings' block rules, rather than saying the server checks the start of the same files.
+- Data: Tool result display metadata field — Distinguishes permission decisions made by SDK host policy from answers that a person gave.
+- Skill: Artifact design page contract — Uses the local date for today and advises simplifying or paging large lists to avoid slow redraws on phones and tablets.
+- Skill: Computer Use MCP — Directs live websites to whichever browser tools are available, without falling back to clicking web pages through desktop controls.
+- Skill: Steward stop over Remote Control — Drops the statement that the watch's limits stay in place after a remote stop.
+- System Reminder: Artifact comment wakes stopped by user — Clarifies that the stop applies to comment wakes and keeps the distinction between a stopped watch and one that wasn't active.
+- System Reminder: Compacted conversation (user messages and full replies variants) — Says refused or stopped calls can appear in the recap with long inputs cut, and tells Claude not to copy those inputs.
+- System Reminder: Steward unreadable gitattributes merge refusal — Tells the user to stop the watch before the manual steps and restart it after merging or widening the checkout.
+- System Reminder: Resume agents interrupted by container restart — Splits the restart guidance by whether the session resumes the agents itself or needs Claude to ask them to continue.
+- Tool Description: PowerShell — Makes the command-description guidance conditional for sessions where read-only commands can omit it.
+- Tool Description: SendFeedback drafting guidance — Narrows when to draft feedback to failures that cost the user something, and explains that the user can send or dismiss the card after the turn.
+- **NEW:** Data: Background MCP task completion guidance — Explains when a task result can wake the chat, when a user message may be needed, and when to report the result before calling tools.
+- **NEW:** Data: Organization sign-in certificate chain could not be verified — Gives IT teams likely explanations for a sign-in certificate chain that Claude Code cannot verify.
+- **NEW:** Data: SDK initialize additionalDirectories parameter — Documents passing extra folders over stdin at startup with the matching initialize option, rather than adding each one to the command line.
+- **NEW:** Data: SDK MCP server manifest replacesTools field — Lets a host supply a replacement tool list for an already connected server to use on a future turn.
+- **NEW:** Data: SDK permission answer decisionClassification field — Lets a local host distinguish a policy decision from an actual user approval or denial, so a policy allow doesn't imply the user is present.
+- **NEW:** Data: SDK result startup_failure_reason field — Documents which startup failures produce a structured result on the stream and which need a host opt-in.
+- **NEW:** Data: SDK subagent MCP App server metadata — Reports which MCP server actually ran a subagent's app tool call when the host can verify the result's origin.
+- **NEW:** Data: SDK tool_use_labels field — Supplies clients with status text for a tool call while it runs and when it succeeds or fails.
+- **NEW:** System Reminder: Background MCP task check-in — Tells Claude to look once at a long-running task, stop it if it's stuck, and otherwise leave it running without waiting for it.
+- **NEW:** System Reminder: Compacted conversation with reply endings — Introduces the recap that keeps only the ends of long replies and warns that some saved tool inputs are incomplete.
+- **NEW:** System Reminder: Interrupted agent restart guidance — Adds separate messages for automatic resumption, agents parked until a new user message is read, and work that needs checking before a relaunch.
+- **NEW:** System Reminder: Tool effects survive edits to earlier messages — Warns that rewinding a conversation doesn't undo file edits, outside actions, or interpreter state, so Claude should check before repeating work.
+- **NEW:** Tool Parameter: Bash and PowerShell command descriptions for changes — Ask for a short explanation of commands that change something and allow descriptions to be omitted for read-only commands.
+
 # [2.1.335](https://github.com/Piebald-AI/claude-code-system-prompts/commit/81bcf5c)
 
 _+446 tokens_
