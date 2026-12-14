@@ -39,12 +39,9 @@ Download it and try it out for free!  **https://piebald.ai/**
 
 [![Mentioned in Awesome Claude Code](https://awesome.re/mentioned-badge.svg)](https://github.com/hesreallyhim/awesome-claude-code)
 
-This repository contains an up-to-date list of all Claude Code's various system prompts and their associated token counts as of **[Claude Code v2.1.337](https://www.npmjs.com/package/@anthropic-ai/claude-code/v/2.1.337) (December 4th, 2026).**  It also contains a [**CHANGELOG.md**](./CHANGELOG.md) for the system prompts across 349 versions since v2.0.14.  From the team behind [<img src="https://github.com/Piebald-AI/piebald/raw/main/assets/logo.svg" width="15"> **Piebald.**](https://piebald.ai/)
+**[Read selected prompt changes for Claude Code 2.1.339 through 2.1.347](./COMPILED-PROMPT-CHANGES.md)**, including how Claude answers messages while it’s working and what it carries forward when a conversation gets summarized.
 
-**This repository is updated within minutes of each Claude Code release.  See the [changelog](./CHANGELOG.md), and follow [@PiebaldAI](https://x.com/PiebaldAI) on X for a summary of the system prompt changes in each release.**
-
-> [!note]
-> ⭐ **Star** this repository to get notified about new Claude Code versions.  For each new Claude Code version, we create a release on GitHub, which will notify all users who've starred the repository.
+This repository contains the [full catalog](#prompts) of 1,421 prompts and their token counts for **[Claude Code v2.1.337](https://www.npmjs.com/package/@anthropic-ai/claude-code/v/2.1.337)** (December 4, 2026). See the [changelog](./CHANGELOG.md) for earlier versions. From the team behind [<img src="https://github.com/Piebald-AI/piebald/raw/main/assets/logo.svg" width="15"> **Piebald.**](https://piebald.ai/) · [@PiebaldAI](https://x.com/PiebaldAI)
 
 ---
 
@@ -58,17 +55,17 @@ Instead, there are:
 - Separate system prompts for builtin agents like Explore and Plan.
 - Numerous AI-powered utility functions, such as conversation compaction, `CLAUDE.md` generation, session title generation, etc. featuring their own systems prompts.
 
-The result&mdash;500+ strings that are constantly changing and moving within a very large minified JS file.
+Claude Code combines these pieces according to the tools, settings and features available in a session.
 
 > [!important]
-> Want to **modify a particular piece of the system prompt** in your own Claude Code installation?  **Use [tweakcc](https://github.com/Piebald-AI/tweakcc).**  It&mdash;
+> For versions with bundled JavaScript, you can **modify individual prompts** with [tweakcc](https://github.com/Piebald-AI/tweakcc). It&mdash;
 > - lets you customize the individual pieces of the system prompt as markdown files, and then
 > - patches your npm-based or native (binary) Claude Code installation with them, and also
 > - provides diffing and conflict management for when both you and Anthropic have conflicting modifications to the same prompt file.
 
 ## Extraction
 
-This repository contains the system prompts extracted using a script from the latest npm version of Claude Code.  As they're extracted directly from Claude Code's compiled source code, they're guaranteed to be exactly what Claude Code uses.  If you use [tweakcc](https://github.com/Piebald-AI/tweakcc) to customize the system prompts, it works in a similar way&mdash;it patches the exact same strings in your local installation as are extracted into this repository.
+Through 2.1.337, we extracted the prompts from Claude Code’s bundled JavaScript. Starting with 2.1.339, the Linux x64 build ships without that JavaScript. We can still compare instructions and bundled skill files across releases, but we can’t reliably reconstruct every prompt or count its tokens. That’s why we list those changes separately.
 
 ## Prompts
 
