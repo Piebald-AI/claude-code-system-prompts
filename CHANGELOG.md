@@ -4,6 +4,8 @@ Note: Only use **NEW:** for entirely new prompt files, NOT for new additions/sec
 
 ### Claude Code System Prompts Changelog
 
+[Read selected prompt changes from 2.1.339 onward](./COMPILED-PROMPT-CHANGES.md). The full catalog and token counts below run through 2.1.337.
+
 # [2.1.337](https://github.com/Piebald-AI/claude-code-system-prompts/commit/a325b20)
 
 _+17,880 tokens_

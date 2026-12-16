@@ -39,9 +39,11 @@ Download it and try it out for free!  **https://piebald.ai/**
 
 [![Mentioned in Awesome Claude Code](https://awesome.re/mentioned-badge.svg)](https://github.com/hesreallyhim/awesome-claude-code)
 
-**[Read selected prompt changes for Claude Code 2.1.339 through 2.1.347](./COMPILED-PROMPT-CHANGES.md)**, including how Claude answers messages while it’s working and what it carries forward when a conversation gets summarized.
+**[Read selected prompt changes by release](./COMPILED-PROMPT-CHANGES.md)** · [2.1.349: scanned PDFs and local plugins](./COMPILED-PROMPT-CHANGES.md#21349) · [2.1.348: parallel workflows and artifact comments](./COMPILED-PROMPT-CHANGES.md#21348)
 
-This repository contains the [full catalog](#prompts) of 1,421 prompts and their token counts for **[Claude Code v2.1.337](https://www.npmjs.com/package/@anthropic-ai/claude-code/v/2.1.337)** (December 4, 2026). See the [changelog](./CHANGELOG.md) for earlier versions. From the team behind [<img src="https://github.com/Piebald-AI/piebald/raw/main/assets/logo.svg" width="15"> **Piebald.**](https://piebald.ai/) · [@PiebaldAI](https://x.com/PiebaldAI)
+Starting with 2.1.339, we’re reporting changes we can verify in each compiled build while we work on recovering the full catalog. Follow [@PiebaldAI](https://x.com/PiebaldAI) for updates.
+
+This repository contains the [full catalog](#prompts) of 1,421 prompts and their token counts for **[Claude Code v2.1.337](https://www.npmjs.com/package/@anthropic-ai/claude-code/v/2.1.337)** (December 4, 2026). See the [changelog](./CHANGELOG.md) for earlier versions. From the team behind [<img src="https://github.com/Piebald-AI/piebald/raw/main/assets/logo.svg" width="15"> **Piebald.**](https://piebald.ai/)
 
 ---
 
