@@ -13,8 +13,13 @@ The [last full prompt catalog](https://github.com/Piebald-AI/claude-code-system-
 
 ## 2.1.348
 
+- **Messages queued before Stop.** Claude can resume if the waiting message changes how to do the work. A separate request or instructions for later don’t restart it. One version also accepts a new fact the work needs, but a fact alone can’t restart an action that can’t be undone.
+- **Code review on a phone.** One version asks Claude to repeat each finding in a short line with its file and line number because a phone may not show the findings list. Another version still says to skip the recap.
+- **Annotated PDFs.** Extracted text leaves out strikeouts, notes and stamps. If an answer depends on a page flagged for pictures, drawings or marks, open that page first. This applies to follow-up questions too, even if other pages showed only a logo.
+- **Adding up tool results.** Read each item’s free text before totaling amounts or quoting items. A note may say an item was refunded, cancelled or sent twice. One version lets Claude count or filter by another field without reading the notes.
+- **Background commands after a restart.** If a command finished before the session’s container restarted and no notification will arrive, read its output file. Run it again only if the file’s gone.
 - **Parallel workflows.** A new example passes `parallel()` a list of functions it can call, rather than promises for work that’s already started.
-- **Artifact comments.** When Claude rewrites a document in response to a thread, the example now includes a `resolve` choice alongside the reply. Other instructions say to close only open threads Claude actually addressed and to tell the user which ones still need a writer’s attention.
+- **Artifact comments.** Resolving a thread hides the reply. The instructions say to resolve it after sign-off or a quick fix that only needs confirmation. Leave room for another reply after a question, a judgment call, new writing or a second round of feedback.
 - **Pull request reviews.** The fallback for `gh pr diff` now covers a rejected GraphQL request as well as a missing command. Claude should switch only when the error identifies one of those problems.
 - **Plugin layouts.** The plugin authoring skill explains how to lay out controls outside the terminal, where the app uses a proportional font. Put buttons on the right of a row and use a monospaced box for character art.
 - **Managed Agents on Bedrock.** The API skill’s availability table now lists a beta with a different SDK client and fewer features. The guide directs Claude to check the table before suggesting an alternative.
