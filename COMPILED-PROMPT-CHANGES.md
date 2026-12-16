@@ -4,6 +4,26 @@ Starting with 2.1.339, Claude Code's Linux x64 builds shipped without the JavaSc
 
 The [last full prompt catalog](https://github.com/Piebald-AI/claude-code-system-prompts/tree/v2.1.337/system-prompts) is for 2.1.337. For changes beyond prompts, see the [Real Claude Code Changelog](https://github.com/Piebald-AI/real-claude-code-changelog).
 
+## 2.1.349
+
+- **Scanned PDFs.** A new instruction warns that text extraction can silently skip scanned pages. Before answering from the extracted text, Claude should look for pages with little or no text and inspect them visually.
+- **Evaluating a local plugin.** The plugin evaluation guide explains how to refer to a plugin loaded with `--plugin-dir` by `name@inline` instead of its path. A file or folder with the same name in the current directory takes precedence over a bare name.
+- **Plugin usage reports.** The plugin reference says that when a billed reply breaks off midway, OpenTelemetry records both `api_request` and `api_error` if logging is on.
+- **Telemetry settings.** The Admin API guide says creating, changing or deleting a telemetry destination requires an `org:admin` OAuth token. An API key won’t work for those requests.
+
+## 2.1.348
+
+- **Messages queued before Stop.** Claude can resume if the waiting message changes how to do the work. A separate request or instructions for later don’t restart it. One version also accepts a new fact the work needs, but a fact alone can’t restart an action that can’t be undone.
+- **Code review on a phone.** One version asks Claude to repeat each finding in a short line with its file and line number because a phone may not show the findings list. Another version still says to skip the recap.
+- **Annotated PDFs.** Extracted text leaves out strikeouts, notes and stamps. If an answer depends on a page flagged for pictures, drawings or marks, open that page first. This applies to follow-up questions too, even if other pages showed only a logo.
+- **Adding up tool results.** Read each item’s free text before totaling amounts or quoting items. A note may say an item was refunded, cancelled or sent twice. One version lets Claude count or filter by another field without reading the notes.
+- **Background commands after a restart.** If a command finished before the session’s container restarted and no notification will arrive, read its output file. Run it again only if the file’s gone.
+- **Parallel workflows.** A new example passes `parallel()` a list of functions it can call, rather than promises for work that’s already started.
+- **Artifact comments.** Resolving a thread hides the reply. The instructions say to resolve it after sign-off or a quick fix that only needs confirmation. Leave room for another reply after a question, a judgment call, new writing or a second round of feedback.
+- **Pull request reviews.** The fallback for `gh pr diff` now covers a rejected GraphQL request as well as a missing command. Claude should switch only when the error identifies one of those problems.
+- **Plugin layouts.** The plugin authoring skill explains how to lay out controls outside the terminal, where the app uses a proportional font. Put buttons on the right of a row and use a monospaced box for character art.
+- **Managed Agents on Bedrock.** The API skill’s availability table now lists a beta with a different SDK client and fewer features. The guide directs Claude to check the table before suggesting an alternative.
+
 ## 2.1.347
 
 - **Quick replies while Claude works.** Answer a new message in one to three sentences without tools. If the user changes the task, say what’s queued for the next step. Don’t claim it’s done. If they say “stop” or “wait,” explain that the Stop button halts work immediately. If they attach an image, don’t guess what it shows: the working conversation gets it at the next step.
