@@ -10,7 +10,7 @@ Note: Only use **NEW:** for entirely new prompt files, NOT for new additions/sec
 
 We reconstructed the [prompt catalog](./README.md#prompts) from the Linux x64 executable. The [Data index](./DATA.md) lists settings and other data descriptions separately so both lists fit on GitHub.
 
-Compared with the [2.1.337 catalog](https://github.com/Piebald-AI/claude-code-system-prompts/tree/v2.1.337/system-prompts), 1,051 pages have the same wording, 338 have revised wording or more complete templates, and 32 older pages no longer have separate entries. Newly listed pages include earlier prompts we’ve recovered. These catalog changes span multiple versions.
+Compared with the [2.1.337 catalog](https://github.com/Piebald-AI/claude-code-system-prompts/tree/v2.1.337/system-prompts), 1,050 pages have the same wording, 339 have revised wording or more complete templates, and 32 older pages no longer have separate entries. Newly listed pages include earlier prompts we’ve recovered. These catalog changes span multiple versions.
 
 Discovery is partial. We’ve omitted fragments when we couldn't verify the full wording or where the text goes. See [how we reconstructed the catalog and counted tokens](./README.md#extraction).
 

@@ -20,6 +20,12 @@ variables:
   - "STATUS_COMMAND"
   - "FORMAT_GIT_ONLY_WATCH_RULES"
   - "FORMAT_HOST_AUTO_MERGE_GUIDANCE"
+  - "SHOW_AZURE_PUSH_AUTH_GUIDANCE"
+  - "HAS_EXPLICIT_AZURE_WATCH_BASE"
+  - "AZURE_BASE_REMOTE"
+  - "AZURE_BASE_BRANCH"
+  - "AZURE_STEWARD_BOT_ARGUMENTS"
+  - "SHOW_PUSH_NOTIFICATION_GUIDANCE"
   - "SANDBOX_ENABLED"
   - "FORMAT_CHECKOUT_COMMAND_PREFIX"
   - "FETCH_BASE_COMMAND"
@@ -52,7 +58,9 @@ ${QUOTED_FULL_TERMS_LINES}
 
 Add a line on any unpushed commits (they go up${HAS_REMOVED_PREVIOUSLY_PUSHED_COMMITS?`, but not ${FORMATTED_REMOVED_COMMIT_LIST}, pushed earlier and then removed from the branch: say so, push nothing, and ask what they want`:""}), which `git log --oneline ${HEAD_TIP_OR_REMOTE_REF}..HEAD` lists${UNCOMMITTED_WORK_NOTICE_ALREADY_SHOWN?`. Claude Code itself has just told the user that ${USER_ENTERED_COMMAND} didn't commit their uncommitted work, so it isn't on ${HEAD_BRANCH} at ${HEAD_REMOTE}. Don't repeat that.`:`, and on uncommitted changes (they don't), which \`${STATUS_COMMAND}\` shows.`}
 
-${FORMAT_GIT_ONLY_WATCH_RULES()}${FORMAT_HOST_AUTO_MERGE_GUIDANCE()}
+${FORMAT_GIT_ONLY_WATCH_RULES()}${FORMAT_HOST_AUTO_MERGE_GUIDANCE()}${SHOW_AZURE_PUSH_AUTH_GUIDANCE ? `
+
+If your push gets "Authentication failed", git's sign-in has expired or can only read. Don't push again. Tell the user once to type \`/steward${HAS_EXPLICIT_AZURE_WATCH_BASE ? ` ${AZURE_BASE_REMOTE}/${AZURE_BASE_BRANCH}` : ""}${AZURE_STEWARD_BOT_ARGUMENTS}\`, which gives the steps to replace it.${SHOW_PUSH_NOTIFICATION_GUIDANCE ? " Send that in one line through PushNotification too: the user may be away." : ""} Never ask the user for a token or a password. If they paste one here, tell them to revoke it.` : ""}
 
 ${SANDBOX_ENABLED?`## First, try the remote
 

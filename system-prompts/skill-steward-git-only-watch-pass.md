@@ -17,6 +17,12 @@ variables:
   - "TURN_LEADING_NOTE"
   - "FORMAT_GIT_ONLY_WATCH_RULES"
   - "FORMAT_HOST_AUTO_MERGE_GUIDANCE"
+  - "SHOW_AZURE_PUSH_AUTH_GUIDANCE"
+  - "HAS_EXPLICIT_AZURE_WATCH_BASE"
+  - "AZURE_BASE_REMOTE"
+  - "AZURE_BASE_BRANCH"
+  - "AZURE_STEWARD_BOT_ARGUMENTS"
+  - "SHOW_PUSH_NOTIFICATION_GUIDANCE"
   - "PROJECT_REVIEW_INSTRUCTIONS"
   - "BASE_REF"
   - "HAS_MERGE_CONFLICT"
@@ -64,7 +70,9 @@ variables:
 
 You are looking after the branch ${HEAD_BRANCH} of ${REPOSITORY_NAME} on ${REMOTE_HOST_NAME} from the user's own checkout, with git alone, until it is gone from ${HEAD_REMOTE} or adds nothing to ${BASE_BRANCH} any more. ${HOST_WATCH?`Of its ${HOST_REQUEST_KIND} you see what stands under "What ${DISPLAY_HOST_NAME} says"${HOST_CAN_DETECT_REQUEST_END?", and the watch also ends once it is merged or closed":""}.`:`You can't see its checks, its comments or its merge request.${HAS_PENDING_REQUEST_LOOKUP?" Claude Code looks for that request from time to time: once it is found, a later pass shows what it says.":""}`} Make one pass, then wait or stop. Start no code review.
 
-${TURN_LEADING_NOTE}${FORMAT_GIT_ONLY_WATCH_RULES()}${FORMAT_HOST_AUTO_MERGE_GUIDANCE()}
+${TURN_LEADING_NOTE}${FORMAT_GIT_ONLY_WATCH_RULES()}${FORMAT_HOST_AUTO_MERGE_GUIDANCE()}${SHOW_AZURE_PUSH_AUTH_GUIDANCE ? `
+
+If your push gets "Authentication failed", git's sign-in has expired or can only read. Don't push again. Tell the user once to type \`/steward${HAS_EXPLICIT_AZURE_WATCH_BASE ? ` ${AZURE_BASE_REMOTE}/${AZURE_BASE_BRANCH}` : ""}${AZURE_STEWARD_BOT_ARGUMENTS}\`, which gives the steps to replace it.${SHOW_PUSH_NOTIFICATION_GUIDANCE ? " Send that in one line through PushNotification too: the user may be away." : ""} Never ask the user for a token or a password. If they paste one here, tell them to revoke it.` : ""}
 
 ${PROJECT_REVIEW_INSTRUCTIONS}## How it stands
 
