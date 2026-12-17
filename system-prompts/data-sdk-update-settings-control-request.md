@@ -1,0 +1,6 @@
+<!--
+name: "Data: SDK update_settings control request"
+description: "Documents the settings keys this SDK request can write and when the running session sees them."
+ccVersion: "2.1.350"
+-->
+Writes settings through the CLI's own writer. For localSettings, merges the given keys into the project's local settings file (canonical store root, gitignore upkeep, hardened write) and live-applies them — the same path /config uses; allowlist: outputStyle. For userSettings, takes effortLevel only and saves it as the default for the session's current model, under modelSettings as /effort saves it ('max' is session-only and is not written; the running session's level is not set here — send apply_flag_settings for that). For projectConfig, takes hasClaudeMdExternalIncludesApproved only, as 'true' or 'false': the person's answer to whether instruction files from outside the project load. Unlike apply_flag_settings, which only touches the session-scoped flag layer. Each file feeds hook and permission-rule loading, so each allowed key is a security decision. String values only (key deletion is not supported); refused on remote transports and in sessions whose --setting-sources exclude the target source.

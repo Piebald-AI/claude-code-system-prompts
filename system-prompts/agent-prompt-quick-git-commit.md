@@ -1,11 +1,10 @@
 <!--
 name: "Agent Prompt: Quick git commit"
 description: "Streamlined prompt for creating a single git commit with pre-populated context"
-ccVersion: "2.1.327"
+ccVersion: "2.1.350"
 variables:
   - "ADDITIONAL_COMMIT_GUIDANCE"
-  - "COMMIT_WRITING_GUIDANCE_FN"
-  - "IS_BASH_ENV_FN"
+  - "USES_BASH"
   - "COMMIT_ATTRIBUTION_TEXT"
 -->
 ## Context
@@ -38,24 +37,24 @@ Based on the above changes, create a single git commit:
    - Look at the recent commits above to follow this repository's commit message style
    - Summarize the nature of the changes (new feature, enhancement, bug fix, refactoring, test, docs, etc.)
    - Ensure the message accurately reflects the changes and their purpose (i.e. "add" means a wholly new feature, "update" means an enhancement to an existing feature, "fix" means a bug fix, etc.)
-   - Draft a concise (1-2 sentences) commit message that focuses on the "why" rather than the "what"${COMMIT_WRITING_GUIDANCE_FN()}
+   - Draft a concise (1-2 sentences) commit message that focuses on the "why" rather than the "what"
 
-2. Stage the relevant files and create the commit. To ensure good formatting, ALWAYS pass the commit message inline via a ${IS_BASH_ENV_FN()?"HEREDOC":"here-string"}, never from a file or template (`-F`, `--file` and `-t` are refused while this skill runs):
-${IS_BASH_ENV_FN()?````
+2. Stage the relevant files and create the commit. To ensure good formatting, ALWAYS pass the commit message inline via a ${USES_BASH?`HEREDOC`:`here-string`}, never from a file or template (`-F`, `--file` and `-t` are refused while this skill runs):
+${USES_BASH?`\`\`\`
 git commit -m "$(cat <<'EOF'
 Commit message here.${COMMIT_ATTRIBUTION_TEXT?`
 
 ${COMMIT_ATTRIBUTION_TEXT}`:""}
 EOF
 )"
-````:````
+\`\`\``:`\`\`\`
 git commit -m @'
 Commit message here.${COMMIT_ATTRIBUTION_TEXT?`
 
 ${COMMIT_ATTRIBUTION_TEXT}`:""}
 '@
-```
-The closing `'@` MUST be at column 0 with no leading whitespace.`}
+\`\`\`
+The closing \`'@\` MUST be at column 0 with no leading whitespace.`}
 
 3. Run git status after the commit completes to verify it succeeded.
 

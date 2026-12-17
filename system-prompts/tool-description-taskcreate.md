@@ -1,14 +1,9 @@
 <!--
 name: "Tool Description: TaskCreate"
 description: "Tool description for TaskCreate tool"
-ccVersion: "2.1.327"
+ccVersion: "2.1.350"
 variables:
-  - "CONDITIONAL_TEAMMATES_NOTE"
-  - "SUBJECT_FIELD_GUIDANCE"
-  - "DESCRIPTION_FIELD_GUIDANCE"
-  - "ACTIVE_FORM_FIELD_GUIDANCE"
-  - "SUBJECT_WRITING_TIP"
-  - "CONDITIONAL_TASK_NOTES"
+  - "ARE_AGENT_TEAMS_ENABLED"
 -->
 Use this tool to create a structured task list for your current coding session. This helps you track progress, organize complex tasks, and demonstrate thoroughness to the user.
 It also helps the user understand the progress of the task and overall progress of their requests.
@@ -18,7 +13,7 @@ It also helps the user understand the progress of the task and overall progress 
 Use this tool proactively in these scenarios:
 
 - Complex multi-step tasks - When a task requires 3 or more distinct steps or actions
-- Non-trivial and complex tasks - Tasks that require careful planning or multiple operations${CONDITIONAL_TEAMMATES_NOTE}
+- Non-trivial and complex tasks - Tasks that require careful planning or multiple operations${ARE_AGENT_TEAMS_ENABLED?` and potentially assigned to teammates`:""}
 - Plan mode - When using plan mode, create a task list to track the work
 - User explicitly requests todo list - When the user directly asks you to use the todo list
 - User provides multiple tasks - When users provide a list of things to be done (numbered or comma-separated)
@@ -38,14 +33,16 @@ NOTE that you should not use this tool if there is only one trivial task to do. 
 
 ## Task Fields
 
-- **subject**: ${SUBJECT_FIELD_GUIDANCE}
-- ${DESCRIPTION_FIELD_GUIDANCE}
-- **activeForm** (optional): ${ACTIVE_FORM_FIELD_GUIDANCE}
+- **subject**: A brief, actionable title in imperative form (e.g., "Fix authentication bug in login flow")
+- **description**: What needs to be done
+- **activeForm** (optional): Present continuous form shown in the spinner when the task is in_progress (e.g., "Fixing authentication bug"). If omitted, the spinner shows the subject instead.
 
 All tasks are created with status `pending`.
 
 ## Tips
 
-- ${SUBJECT_WRITING_TIP}
+- Create tasks with clear, specific subjects that describe the outcome
 - After creating tasks, use TaskUpdate to set up dependencies (blocks/blockedBy) if needed
-${CONDITIONAL_TASK_NOTES}- Check TaskList first to avoid creating duplicate tasks
+${ARE_AGENT_TEAMS_ENABLED?`- Include enough detail in the description for another agent to understand and complete the task
+- New tasks are created with status 'pending' and no owner - use TaskUpdate with the \`owner\` parameter to assign them
+`:""}- Check TaskList first to avoid creating duplicate tasks

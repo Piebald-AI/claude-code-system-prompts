@@ -1,13 +1,16 @@
 <!--
 name: "Data: Steward relative PATH entry refusal"
 description: "Identifies empty or relative PATH entries that make the git and gh programs uncertain and tells the user how to replace or remove them before restarting Claude Code"
-ccVersion: "2.1.331"
+ccVersion: "2.1.350"
 variables:
-  - "FIRST_UNSAFE_PATH_INDEX"
-  - "PATH_ENTRIES"
-  - "UNSAFE_PATH_INDICES"
-  - "UNSAFE_PATH_ENTRY"
-  - "IS_UNATTENDED_WATCH"
-  - "PATH_ENTRY_INDEX_BINDING"
+  - "FIRST_UNSAFE_ENTRY_NUMBER"
+  - "PATH_ENTRY_COUNT"
+  - "PATH_SOURCE"
+  - "UNSAFE_ENTRY_COUNT"
+  - "GIT_BASH_MAY_READ_AS_ANOTHER_FOLDER"
+  - "UNSAFE_ENTRY"
+  - "IS_WINDOWS"
+  - "IS_UNATTENDED"
+  - "ALL_UNSAFE_ENTRIES_ARE_EMPTY"
 -->
-entry ${FIRST_UNSAFE_PATH_INDEX+1} of ${PATH_ENTRIES.length} on your PATH${UNSAFE_PATH_INDICES.length>1?` (and ${UNSAFE_PATH_INDICES.length-1} more)`:""} ${UNSAFE_PATH_ENTRY===""?"is empty (a stray colon), which stands for the current folder":UNSAFE_PATH_ENTRY==="."?'is ".", the current folder':UNSAFE_PATH_ENTRY.startsWith("~")?'begins with "~", which only a shell expands':"is a relative path, which changes with the current folder"}, so it isn't clear which gh and git ${IS_UNATTENDED_WATCH?"an unattended watch ":""}would run. Take ${UNSAFE_PATH_INDICES.length>1?"them":"it"} out${UNSAFE_PATH_INDICES.every((PATH_ENTRY_INDEX_BINDING)=>PATH_ENTRIES[PATH_ENTRY_INDEX_BINDING]==="")?" of your shell's profile, and out of":`, or write ${UNSAFE_PATH_INDICES.length>1?"them as full paths":"it as a full path"}, in your shell's profile, and in`} Claude Code's settings if an env block there sets PATH, then quit Claude Code and start it again from a new terminal
+entry ${FIRST_UNSAFE_ENTRY_NUMBER} of ${PATH_ENTRY_COUNT} on your PATH${PATH_SOURCE === "ORIGINAL_PATH" ? " as Git Bash takes it (the variable ORIGINAL_PATH)" : PATH_SOURCE === "git-bash-command" ? " as Git Bash gives it to a command" : ""}${UNSAFE_ENTRY_COUNT > 1 ? ` (and ${UNSAFE_ENTRY_COUNT - 1} more)` : ""} ${GIT_BASH_MAY_READ_AS_ANOTHER_FOLDER ? 'holds a "." or ".." folder or a second colon, or lies in Git for Windows\' own folder at a place that Git Bash takes for another, so Git Bash may read it as another folder, such as the current one' : PATH_SOURCE === "ORIGINAL_PATH" ? "isn't a plain full path (a drive and backslashes), which Git Bash may read from the current folder" : PATH_SOURCE === "git-bash-command" ? `isn't a plain full path (it is empty, as at a doubled or trailing colon, or relative, or begins with "~", or holds a backslash, ".", "..", /proc or /dev), which Git Bash may read from the current folder` : UNSAFE_ENTRY === "" ? `is empty (a stray ${IS_WINDOWS ? "or doubled semicolon" : "colon"}), which stands for the current folder` : UNSAFE_ENTRY === "." ? 'is ".", the current folder' : UNSAFE_ENTRY.startsWith("~") ? 'begins with "~", which only a shell expands' : "is a relative path, which changes with the current folder"}, so it isn't clear which gh and git ${IS_UNATTENDED ? "an unattended watch " : ""}would run. ${PATH_SOURCE === "ORIGINAL_PATH" ? `Look for what sets ORIGINAL_PATH: an env block in Claude Code's settings, this project's .claude/settings.json among them, or the Git Bash window that Claude Code was started from. Take ${UNSAFE_ENTRY_COUNT > 1 ? "those entries" : "that entry"} out there (for a Git Bash window, out of Windows' own PATH, then open a new window)${ALL_UNSAFE_ENTRIES_ARE_EMPTY ? "" : `, or write ${UNSAFE_ENTRY_COUNT > 1 ? "them as full paths" : "it as a full path"}, as in C:\\folder`},` : PATH_SOURCE === "git-bash-command" ? `Windows' own PATH may not show it. To see the list with its numbers, type ! n=0; IFS=:; for p in $PATH; do echo $((++n)) "$p"; done here. Look for a line that adds to PATH in ~/.bashrc and ~/.bash_profile, or in what a Claude Code hook writes through CLAUDE_ENV_FILE. Take ${UNSAFE_ENTRY_COUNT > 1 ? "those entries" : "that entry"} out there${ALL_UNSAFE_ENTRIES_ARE_EMPTY ? "" : `, or, for a folder outside this checkout, write ${UNSAFE_ENTRY_COUNT > 1 ? "them as full paths" : "it as a full path"}, as in /c/folder`},` : `Take ${UNSAFE_ENTRY_COUNT > 1 ? "them" : "it"} out${ALL_UNSAFE_ENTRIES_ARE_EMPTY ? ` of ${IS_WINDOWS ? "Windows' own settings (search the Start menu for \"environment variables\")" : "your shell's profile"}, and out of` : `, or write ${UNSAFE_ENTRY_COUNT > 1 ? "them as full paths" : "it as a full path"}, in ${IS_WINDOWS ? "Windows' own settings (search the Start menu for \"environment variables\")" : "your shell's profile"}, and in`} Claude Code's settings if an env block there sets PATH,`} ${IS_WINDOWS ? "then quit Claude Code and the terminal, editor, or app that you started it from, and start both again" : "then quit Claude Code and start it again from a new terminal"}

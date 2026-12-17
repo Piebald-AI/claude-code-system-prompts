@@ -1,17 +1,31 @@
 <!--
 name: "Data: Ship initial push confirmation"
-description: "Reports what /ship pushed after one-time approval and which changed files were left out of the commit"
-ccVersion: "2.1.333"
+description: "Shows what /ship pushed or found already on GitHub, whether the pull request was opened or updated, and which changed files stayed out of the commit"
+ccVersion: "2.1.350"
 variables:
-  - "DID_PUSH"
-  - "SHIP_COMMAND_NAME"
+  - "SHIP_PUSH_RESULT"
+  - "SHIP_PUSH_TARGET"
+  - "PULL_REQUEST_NUMBER"
+  - "COMMIT_RESULT"
+  - "SHIP_COMMAND"
+  - "PRE_COMMIT_PERMISSION_RECORD"
   - "DID_COMMIT"
-  - "ADDED_TO_EXISTING_PULL_REQUEST"
-  - "SHIP_TARGET"
-  - "PULL_REQUEST_LABEL"
-  - "SHIP_OPERATION_RESULT"
-  - "PULL_REQUEST_OPENED_FIELD"
-  - "SHIP_COMMIT_RESULT"
-  - "PLURALIZE_FN"
+  - "PERMISSION_CONFIRMATION"
 -->
-${DID_PUSH?`${SHIP_COMMAND_NAME} ${DID_COMMIT?`committed your changes${ADDED_TO_EXISTING_PULL_REQUEST?",":" and"} `:""}pushed ${SHIP_TARGET.branch} to ${SHIP_TARGET.repo}${ADDED_TO_EXISTING_PULL_REQUEST?`${DID_COMMIT?",":""} and added it to ${PULL_REQUEST_LABEL}`:""}.`:`${SHIP_TARGET.branch} was already on ${SHIP_TARGET.repo}.${SHIP_OPERATION_RESULT.onGitHub?.PULL_REQUEST_OPENED_FIELD===!0?` ${SHIP_COMMAND_NAME} opened the pull request.`:""}`} You picked Allow, for this one run.${SHIP_COMMIT_RESULT!==void 0&&"leftOut"in SHIP_COMMIT_RESULT&&SHIP_COMMIT_RESULT.leftOut!==void 0?` ${SHIP_COMMIT_RESULT.leftOut.length} changed ${PLURALIZE_FN(SHIP_COMMIT_RESULT.leftOut.length,"file that can run code or set rules elsewhere isn't","files that can run code or set rules elsewhere aren't")} in the commit: git status shows ${PLURALIZE_FN(SHIP_COMMIT_RESULT.leftOut.length,"it","them")}. To add ${PLURALIZE_FN(SHIP_COMMIT_RESULT.leftOut.length,"it","them")} to the pull request, commit and push ${PLURALIZE_FN(SHIP_COMMIT_RESULT.leftOut.length,"it","them")} yourself.`:""}
+${(() => {
+  const pushed = SHIP_PUSH_RESULT.onGitHub?.pushed === true;
+  const opened = SHIP_PUSH_RESULT.onGitHub?.opened === true;
+  const added = pushed && !opened && SHIP_PUSH_TARGET.onto !== undefined;
+  const request = `pull request #${PULL_REQUEST_NUMBER}`;
+  const heading = `Your pull request${added ? "" : " is open"}: https://${SHIP_PUSH_TARGET.host}/${SHIP_PUSH_TARGET.repo}/pull/${PULL_REQUEST_NUMBER}`;
+  const fileCount = COMMIT_RESULT?.files;
+  const leftOut = COMMIT_RESULT?.leftOut?.length ?? 0;
+  const commits = SHIP_PUSH_TARGET.commits;
+  const status = !pushed
+    ? `${SHIP_PUSH_TARGET.branch} was already on ${SHIP_PUSH_TARGET.repo}.${opened ? ` ${SHIP_COMMAND} opened the pull request.` : ""}`
+    : PRE_COMMIT_PERMISSION_RECORD !== undefined
+      ? `${SHIP_COMMAND} ${DID_COMMIT ? `committed your changes${fileCount !== undefined ? ` (${fileCount} ${fileCount === 1 ? "file" : "files"})` : ""} and ` : ""}pushed ${SHIP_PUSH_TARGET.branch} (${commits} ${commits === 1 ? "commit" : "commits"}) to ${SHIP_PUSH_TARGET.repo}${added ? `, onto ${request}` : ""}.`
+      : `${SHIP_COMMAND} ${DID_COMMIT ? `committed your changes${added ? "," : " and"} ` : ""}pushed ${SHIP_PUSH_TARGET.branch} to ${SHIP_PUSH_TARGET.repo}${added ? `${DID_COMMIT ? "," : ""} and added it to ${request}` : ""}.`;
+  const leftOutNote = leftOut === 0 ? "" : ` ${leftOut} changed ${leftOut === 1 ? "file that can run code or set rules elsewhere isn't" : "files that can run code or set rules elsewhere aren't"} in the commit: git status shows ${leftOut === 1 ? "it" : "them"}. To add ${leftOut === 1 ? "it" : "them"} to the pull request, commit and push ${leftOut === 1 ? "it" : "them"} yourself.`;
+  return `${heading}\n${status} ${PERMISSION_CONFIRMATION}${leftOutNote}`;
+})()}

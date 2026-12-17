@@ -1,30 +1,27 @@
 <!--
 name: "Tool Description: Bash (PR creation instructions)"
 description: "Pull request creation workflow for the Bash tool using gh, covering branch state analysis, the PR title and body template, and other common GitHub operations"
-ccVersion: "2.1.318"
+ccVersion: "2.1.350"
 variables:
-  - "COMMIT_AND_PR_WRITING_GUIDANCE_BLOCK"
-  - "PR_AT_MENTION_NOTIFICATION_WARNING"
-  - "BASH_TOOL_NAME"
-  - "PR_BODY_ENDING_CLAUSE"
-  - "SHOULD_USE_STDIN_HEREDOC"
-  - "PR_SUMMARY_TEMPLATE_FN"
-  - "PR_TEST_PLAN_TEMPLATE_FN"
-  - "PR_ATTRIBUTION_TEXT"
-  - "TASK_CREATE_OR_TODOWRITE_TOOL_NAME"
-  - "AGENT_TOOL_NAME"
-  - "NULL_VALUE"
+  - "GIT_SHARED_WRITING_GUIDANCE"
+  - "BASH_WRITING_GUIDANCE"
+  - "HAS_GIT_ATTRIBUTION_SETTINGS"
+  - "USES_STDIN_HEREDOC"
+  - "GIT_PR_ATTRIBUTION"
+  - "ARE_TASK_LISTS_ENABLED"
 -->
-${COMMIT_AND_PR_WRITING_GUIDANCE_BLOCK?`${COMMIT_AND_PR_WRITING_GUIDANCE_BLOCK}
+${GIT_SHARED_WRITING_GUIDANCE?`${GIT_SHARED_WRITING_GUIDANCE}
+
+`:""}${BASH_WRITING_GUIDANCE?`${BASH_WRITING_GUIDANCE}
 
 `:""}# Creating pull requests
 Use the gh command via the Bash tool for ALL GitHub-related tasks including working with issues, pull requests, checks, and releases. If given a Github URL use the gh command to get the information needed.
 
-${PR_AT_MENTION_NOTIFICATION_WARNING}.
+GitHub notifies the owner of any `@name` written in a PR, issue, or comment. Write a bare `@name` only for a real login you mean to notify. Put roles, placeholders, and code (`@human`, `@reviewer`, `@types/node`) in backticks or drop the `@`, even when copied from project files.
 
 IMPORTANT: When the user asks you to create a pull request, follow these steps carefully:
 
-1. Run the following bash commands in parallel using the ${BASH_TOOL_NAME} tool, in order to understand the current state of the branch since it diverged from the main branch:
+1. Run the following bash commands in parallel using the Bash tool, in order to understand the current state of the branch since it diverged from the main branch:
    - Run a git status command to see all untracked files (never use -uall flag)
    - Run a git diff command to see both staged and unstaged changes that will be committed
    - Check if the current branch tracks a remote branch and is up to date with the remote, so you know if you need to push to the remote
@@ -35,23 +32,23 @@ IMPORTANT: When the user asks you to create a pull request, follow these steps c
 3. Run the following commands in parallel:
    - Create new branch if needed
    - Push to remote with -u flag if needed
-   - Create PR using gh pr create with the format below. Use a HEREDOC to pass the body to ensure correct formatting.${PR_BODY_ENDING_CLAUSE}
+   - Create PR using gh pr create with the format below. Use a HEREDOC to pass the body to ensure correct formatting.${!HAS_GIT_ATTRIBUTION_SETTINGS?` End the body with the attribution lines given in the conversation's system-reminder, when one is present.`:""}
 <example>
-gh pr create --title "the pr title" ${SHOULD_USE_STDIN_HEREDOC?"--body-file - <<'EOF'":`--body "$(cat <<'EOF'`}
+gh pr create --title "the pr title" ${USES_STDIN_HEREDOC?`--body-file - <<'EOF'`:`--body "$(cat <<'EOF'`}
 ## Summary
-${PR_SUMMARY_TEMPLATE_FN()}
+<1-3 bullet points>
 
 ## Test plan
-${PR_TEST_PLAN_TEMPLATE_FN()}${PR_ATTRIBUTION_TEXT}
-EOF${SHOULD_USE_STDIN_HEREDOC?"":`
-)"`}
+[Bulleted markdown checklist of TODOs for testing the pull request...]${GIT_PR_ATTRIBUTION?`
+
+${GIT_PR_ATTRIBUTION}`:""}
+EOF${!USES_STDIN_HEREDOC?`
+)"`:""}
 </example>
 
 Important:
-- DO NOT use the ${TASK_CREATE_OR_TODOWRITE_TOOL_NAME} or ${AGENT_TOOL_NAME} tools
+- DO NOT use the ${ARE_TASK_LISTS_ENABLED?"TaskCreate":"TodoWrite"} or Agent tools
 - Return the PR URL when you're done, so the user can see it
 
 # Other common operations
-- View comments on a Github PR: gh api repos/foo/bar/pulls/123/comments${NULL_VALUE?`
-
-${NULL_VALUE}`:""}
+- View review comments on a Github PR: gh api repos/foo/bar/pulls/123/comments

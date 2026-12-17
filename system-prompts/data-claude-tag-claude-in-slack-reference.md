@@ -1,7 +1,7 @@
 <!--
 name: "Data: Claude Tag (Claude in Slack) reference"
 description: "Offline reference for Claude Tag, Claude Code's org-managed Slack surface, covering what it is, availability, setup, configuration, and how it differs from the earlier Claude in Slack app"
-ccVersion: "2.1.246"
+ccVersion: "2.1.350"
 -->
 # Claude Tag (Claude in Slack)
 
@@ -21,7 +21,7 @@ Key properties:
 
 ## Availability and what it replaces
 
-- Claude Tag launched in beta for Claude **Enterprise** and **Team** plans.
+- Claude Tag in Slack is available on Claude **Enterprise** and **Team** plans.
 - It **replaces the earlier "Claude in Slack" / "Claude Code in Slack" app**, which routed each user's `@Claude` mentions to sessions under that user's own Claude account. Workspaces using the earlier app migrate to the organization-managed model - see the migration guide linked from the docs below.
 - If the user's training-data mental model is "each person connects their own Claude account and their own repos in the Slack App Home", that describes the earlier app, not Claude Tag. Verify against the docs before repeating it.
 
@@ -68,7 +68,7 @@ These `.md` URLs are for fetching. When you link a page for the user, drop the t
 | End-user getting started | `https://claude.com/docs/claude-tag/users/getting-started.md` |
 | Migrating from the earlier "Claude in Slack" app | `https://claude.com/docs/claude-tag/admins/migrate-from-earlier.md` |
 
-If a WebFetch of the overview page fails, fetch `https://claude.com/docs/llms.txt` (the index of that docs domain) and search it for "Claude Tag"; the Claude Code docs map is a separate index and does not list Claude Tag pages.
+If fetching the overview page fails, fetch `https://claude.com/docs/llms.txt` (the index of that docs domain) and search it for "Claude Tag"; the Claude Code docs map is a separate index and does not list Claude Tag pages.
 
 ## Answering style
 

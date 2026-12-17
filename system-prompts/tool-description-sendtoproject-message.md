@@ -1,9 +1,11 @@
 <!--
 name: "Tool Description: SendToProject message"
-description: "Describes posting one approved message as the user to a new or existing Claude Project without saving project memory or posting a setup card"
-ccVersion: "2.1.318"
+description: "Describes posting one approved message as the user to a new or existing Claude Project, including when the tool can offer to run the command first."
+ccVersion: "2.1.350"
+variables:
+  - "CAN_OFFER_SEND_TO_PROJECT_COMMAND"
 -->
-A Claude Project is a cloud workspace on claude.ai/code: it has a coordinator and threads that do the work. This tool posts one message there as the user. It is the last step of /send-to-project and works only in the turn where the user ran that command themselves: anywhere else it refuses, so when the user wants this and has not run the command, tell them to run /send-to-project. Call it with the inputs the command gives. Its confirmation pane is where the user reads the message and decides, so do not paste the message into the conversation or ask for a go-ahead before calling.
+A Claude Project is a cloud workspace on claude.ai/code: it has a coordinator and threads that do the work. This tool posts one message there as the user. It is the last step of /send-to-project ${CAN_OFFER_SEND_TO_PROJECT_COMMAND?"and sends only in the turn where the user ran that command. When the user asks for this in their own words and has not run the command, call it once anyway: it asks them whether to run the command, ignores the inputs, and returns what to do next. If that call refuses, tell them to run /send-to-project. Never call it unasked. After the command ran, call it with the inputs the command gives.":"and works only in the turn where the user ran that command themselves: anywhere else it refuses, so when the user wants this and has not run the command, tell them to run /send-to-project. Call it with the inputs the command gives."} Its confirmation pane is where the user reads the message and decides, so do not paste the message into the conversation or ask for a go-ahead before calling.
 
 What it does. The tool first shows the user its own confirmation pane, with the message, and it does nothing unless they choose Send. Then:
 - Without `project_id` it creates a personal project under the name the command chose. If `attach_git_remote` is true it also adds this folder’s GitHub origin as the project’s repository, which it reads from git itself.

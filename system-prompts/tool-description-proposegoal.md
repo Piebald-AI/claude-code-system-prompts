@@ -1,7 +1,7 @@
 <!--
 name: "Tool Description: ProposeGoal"
 description: "Describes proposing a verifiable multi-turn session goal, requiring user approval unless the user explicitly requested the exact outcome"
-ccVersion: "2.1.326"
+ccVersion: "2.1.350"
 -->
 Set a completion condition for this session's work — a goal enforced by a stop check, which keeps you working until a separate evaluator confirms it is met. Non-blocking: a request for approval renders alongside your work, so keep working while it is handled.
 
@@ -9,4 +9,4 @@ ask_user true (the default) asks the user first, with an approval dialog. If the
 
 Set a goal only when the user has asked for an outcome with a verifiable end state ("make the tests pass", "migrate every call site") and the work spans multiple turns. Not for one-off tasks, and never to widen scope: the condition must follow from their request.
 
-The evaluator verifies the condition from the conversation alone — it cannot run commands or read files — so state one measurable end state with its check (e.g. "bun test exits 0"), in at most ${500} characters. One stop-check goal is active at a time; a newly approved goal replaces the current one.
+The evaluator verifies the condition from the conversation alone — it cannot run commands or read files — so state one measurable end state with its check (e.g. "bun test exits 0"), in at most 500 characters. One stop-check goal is active at a time; a newly approved goal replaces the current one.

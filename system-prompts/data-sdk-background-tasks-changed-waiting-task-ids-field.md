@@ -1,0 +1,6 @@
+<!--
+name: "Data: SDK background_tasks_changed waiting_task_ids field"
+description: "Describes the event's list of background subagents waiting to be started again after their own job ends. Present in both builds."
+ccVersion: "2.1.350"
+-->
+@internal Ids of the background subagents that are not in `tasks` and that this process will start again when a background command of their own has ended. An id stays from the end of the subagent's turn, past the command's end, until `tasks` lists the subagent again. It leaves earlier if the subagent is stopped, or if that start is given up or denied. A change of this list emits the message. REPLACE semantics and per-process, like `tasks`; absent means none.

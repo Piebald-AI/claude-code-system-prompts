@@ -1,0 +1,6 @@
+<!--
+name: "Data: customHeadersHelper setting"
+description: "Defines the header helper's output, where it can be configured, when it reruns, and which headers it refuses."
+ccVersion: "2.1.350"
+-->
+Command that outputs a JSON object of HTTP headers to add to model requests. Set in MDM or the managed settings file, it also adds them to sign-in, token refresh and settings requests to a Claude apps gateway. Requests that carry them follow no redirect. It runs again in the background after 5 minutes (or CLAUDE_CODE_CUSTOM_HEADERS_HELPER_TTL_MS). Requests wait for a new run shortly before a JWT it printed expires, and after a 401 or 403 response. Its headers override ANTHROPIC_CUSTOM_HEADERS. A run that outputs an Authorization, Host, x-api-key, If-* or anthropic-* header fails. A failed background run keeps the previous headers. After any other failed run, requests are sent without its headers. Honored from managed settings and user settings only. An empty string in --settings turns off one from user settings. If managed settings set ANTHROPIC_CUSTOM_HEADERS, only a managed helper runs. Set next to forceLoginGatewayUrl in MDM or the managed settings file, it takes precedence over server-managed settings.

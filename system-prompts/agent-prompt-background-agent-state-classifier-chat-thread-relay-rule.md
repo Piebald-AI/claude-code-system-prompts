@@ -1,7 +1,7 @@
 <!--
 name: "Agent Prompt: Background agent state classifier chat-thread relay rule"
 description: "Classifier addendum for sessions that reach people only through posts in a chat thread: a named person counts as the user, an open ask stays blocked even beside a scheduled check-in, and third-party waits stay done"
-ccVersion: "2.1.295"
+ccVersion: "2.1.350"
 -->
 A SESSION THAT TALKS TO PEOPLE IN A CHAT THREAD
 
@@ -12,6 +12,7 @@ This agent works for people in a chat thread and reaches them only through the m
   • A scheduled check-in beside an open gate ("Next check in 20m", "I'll look again in an hour") is a safety net, not the agent's next step: still "blocked". With no open gate, the re-poll rules above stand.
   • Current state "blocked" and a turn that reports nothing new and no answer from the person ("no reply yet", "no change since the last check") stays "blocked"; needs says what it still waits for.
   • Every other wait stays as above: other teams' reviewers, code owners, a stamp channel, CI, a merge queue, a deploy, a timer, nobody. An optional offer after a delivery is still "done".
+  • Write detail, needs and output.result in the language the agent's posts use to address the person, not the language of its own notes beside them, and in its voice ("tell me", not "tell the agent"), because the person reads them.
 
 "PR #212 is up, CI is green and the migration note is in the description. Awaits Priya's go to merge. Next check in 30m."
 → {"state":"blocked","detail":"PR #212 green; awaits Priya's go to merge","tempo":"blocked","needs":"Priya's go to merge PR #212","output":{}}

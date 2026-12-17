@@ -1,7 +1,7 @@
 <!--
 name: "Tool Description: Workflow"
 description: "Describes the Workflow tool's background execution, explicit opt-in requirements, pure-literal metadata requirement, and canonical pipeline-based review pattern"
-ccVersion: "2.1.328"
+ccVersion: "2.1.350"
 variables:
   - "WORKFLOW_OPT_IN_GUIDANCE_FN"
   - "SYSTEM_MESSAGE_PHRASE"
@@ -22,11 +22,10 @@ The canonical multi-stage pattern — pipeline by default, each dimension verifi
   const results = await pipeline(
     DIMENSIONS,
     d => agent(d.prompt, {label: `review:${d.key}`, phase: 'Review', schema: FINDINGS_SCHEMA}),
-    review => parallel(review.findings.map(f => () =>
-      agent(`Adversarially verify: ${f.title}`, {label: `verify:${f.file}`, phase: 'Verify', schema: VERDICT_SCHEMA})
-        .then(v => ({...f, verdict: v}))
-    ))
+    // One verifier per reviewer, not per finding, so more findings don't mean more agents.
+    ({findings}, d) => findings.length &&
+      agent(`Adversarially verify each: ${JSON.stringify(findings)}`, {label: `verify:${d.key}`, phase: 'Verify', schema: VERDICTS_SCHEMA})
+        .then(v => ({verdicts: v, findings}), e => ({error: e.message, findings}))
   )
-  const confirmed = results.flat().filter(Boolean).filter(f => f.verdict?.isReal)
-  return { confirmed }
-  // Dimension 'bugs' findings verify while dimension 'perf' is still reviewing. No wasted wall-clock.
+  return results.filter(Boolean)
+  // parallel() takes functions, not promises: await parallel(items.map(x => () => agent(...)))

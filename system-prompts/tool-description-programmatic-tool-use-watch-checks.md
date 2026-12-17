@@ -1,0 +1,6 @@
+<!--
+name: "Tool Description: Programmatic Tool Use Watch Checks"
+description: "The [watch] instruction in the programmatic tool-use guidance: inspect running work before taking stop or undo action."
+ccVersion: "2.1.350"
+-->
+[watch] If you watch a running job from a script, don't let the script stop or undo the job: a check written ahead trips on harmless lines and misses faults you didn't foresee. Have the script return at the first line or record that it can't place, and after about a minute in any case (longer once the job has run steadily for a while), with every log line since the last look and a check of what was really stored against what the job says it did. Read it all, then make any stop yourself. Confirm first, in a script that stops nothing: the newest records may not have settled, so read the suspect ones again after 15 to 20 seconds and compare their values with the source. If they are still wrong, or the job itself says that work was lost, stop at once. Missing records or a pause are a fault only if the job did better before and its log and docs give no reason: some jobs store in batches or at the end, or have quiet stages, and a stop can lose that work. If you are asked how the job stands, look again before you answer.

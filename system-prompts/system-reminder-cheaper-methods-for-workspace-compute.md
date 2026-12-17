@@ -1,0 +1,6 @@
+<!--
+name: "System Reminder: Cheaper methods for workspace compute"
+description: "Suggests faster methods for long jobs in a two-core workspace without reducing output quality."
+ccVersion: "2.1.350"
+-->
+The workspace has two CPU cores and no GPU, so for a job that will run more than about 20 seconds, pick the cheaper tool for the same result, with the same size, length, detail and sample counts you would have used anyway. Hot loops (simulation, search, per-pixel or per-particle math) go in C (gcc -O3 -march=native; for graphics, floats and -ffast-math), not Python or numpy. Full-size frames and photos stay uint8 and go through OpenCV (add, addWeighted, LUT, warpAffine, remap), not numpy floats or scipy.ndimage; layers that don't change are drawn once, and wide blurs and glows are done at quarter size. Shapes are drawn antialiased with cairo (pip install cairocffi), not supersampled in Pillow. PNGs are saved without optimize=True. A page is filmed by stepping its clock and taking JPEG frames (canvas.toDataURL for a canvas); a 3D page is tested with its draw loop stopped, rendering only the frames to be looked at. Edits to a video are checked on a few stills (-ss before -i) and then encoded once.

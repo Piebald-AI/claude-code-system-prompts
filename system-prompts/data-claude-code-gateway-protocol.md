@@ -1,9 +1,7 @@
 <!--
 name: "Data: Claude Code gateway protocol"
 description: "Markdown reference documenting the Claude Code gateway wire contract, including OAuth 2.0 device flow, RFC 8414 discovery, Messages API inference, managed settings, model discovery, OTLP telemetry, error envelopes, TLS certificate pinning, and proxying to Bedrock, Vertex, and Foundry"
-ccVersion: "2.1.333"
-variables:
-  - "REQUEST_TAGS_BETA"
+ccVersion: "2.1.350"
 -->
 # Claude Code gateway protocol
 
@@ -157,8 +155,10 @@ In auto mode the client adds an `anthropic-beta` value and a top-level
 `safeguards` field, asking the upstream to run auto mode's safety check, and
 reads `safeguard_results` from the reply. Pass all three through unchanged.
 If you or your upstream can't, answer `400 invalid_request_error` with a
-message that names `safeguards`: the client retries without them and runs the
-check itself with ordinary requests.
+message that names `safeguards`: the client retries without them. For now
+it then runs the check itself with ordinary requests. That built-in check is
+ending. After that, Claude Code 2.1.345 and later ask the person about each
+action that needs the check, or refuse it.
 
 ## Managed settings — optional
 
@@ -196,9 +196,8 @@ may send no checksum). The client then sends the hint headers listed at
 https://code.claude.com/docs/en/llm-gateway-protocol#gateway-hint-headers and
 `x-claude-code-managed-settings-checksum`, computed the same way as the
 `If-None-Match` value above, over the managed settings as the client loaded
-them. In an interactive session the developer is asked to approve the variable
-before it takes effect (if they decline, Claude Code exits); `claude -p` and
-Agent SDK runs apply it without asking.
+them. In an interactive session, clients older than this gateway ask the developer
+to approve the variable before it takes effect (if they decline, Claude Code exits).
 
 To use it, record the values that correctly set-up machines send and accept only
 those. Expect more than one value per policy:
@@ -388,6 +387,21 @@ Claude Code puts the developer's `attributionProject` setting under that key
 in `tags` on each Messages request. Add the claim only if your gateway
 removes `tags` before any upstream.
 
+## Compressed requests — optional
+
+If your gateway, and anything in front of it that inspects bodies, can read
+`Content-Encoding: gzip` on `POST /v1/messages`, set
+`x-cc-gateway-accept-encoding: gzip; host=<host>` on that route's responses,
+errors included. `<host>` is the host that clients connect to, with its port
+unless that is the default. Take it from your configuration, not from the
+request, and separate several entries with commas. The client may then gzip later
+requests to that host, still with a `Content-Length`. Cap the decompressed size.
+
+The exception is a body that you can't decompress or parse as JSON: answer `400`
+without the header, and the client re-sends a gzipped one uncompressed and pauses
+compression. To turn compression off, stop sending the header. This gateway
+doesn't offer compression.
+
 ## Bearer token
 
 The client stores your `access_token`, sends it, and refreshes it before
@@ -436,7 +450,7 @@ provider's Claude endpoint needs translation:
   accept the header.
 - **Request tags.** Bedrock, Bedrock Mantle and Vertex reject the Anthropic
   API's top-level `tags` body field and its beta value,
-  `${REQUEST_TAGS_BETA}`. Leave both out before those upstreams: they label
+  `request-tags-2026-08-21`. Leave both out before those upstreams: they label
   usage and do not change the reply.
 - **Streaming.** Bedrock's native stream is AWS binary event-stream, not SSE;
   decode and re-emit Anthropic-shaped `text/event-stream`. The provider SDKs

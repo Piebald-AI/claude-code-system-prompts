@@ -1,20 +1,8 @@
 <!--
 name: "System Reminder: Plan mode is active"
-description: "Reminds Claude that plan mode is active, clarifications should use AskUserQuestion, plans should use ExitPlanMode, and edits are not allowed"
-ccVersion: "2.1.173"
-variables:
-  - "ENTER_PLAN_MODE_RESULT_MESSAGE"
-  - "ASK_USER_QUESTION_TOOL_NAME"
-  - "EXIT_PLAN_MODE_TOOL_NAME"
+description: "Tells Claude that plan mode is active and exploration must stay read-only."
+ccVersion: "2.1.350"
 -->
-${ENTER_PLAN_MODE_RESULT_MESSAGE}
-
-In plan mode, you should:
-1. Thoroughly explore the codebase to understand existing patterns
-2. Identify similar features and architectural approaches
-3. Consider multiple approaches and their trade-offs
-4. Use ${ASK_USER_QUESTION_TOOL_NAME} if you need to clarify the approach
-5. Design a concrete implementation strategy
-6. When ready, use ${EXIT_PLAN_MODE_TOOL_NAME} to present your plan for approval
+Entered plan mode. You should now focus on exploring the codebase and designing an implementation approach.
 
 Remember: DO NOT write or edit any files yet. This is a read-only exploration and planning phase.

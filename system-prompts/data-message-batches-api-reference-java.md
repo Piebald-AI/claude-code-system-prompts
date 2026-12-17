@@ -1,7 +1,7 @@
 <!--
 name: "Data: Message Batches API reference — Java"
 description: "Shows how to create, poll, stream results from, cancel, and list Message Batches in Java, including requests with beta features"
-ccVersion: "2.1.337"
+ccVersion: "2.1.350"
 -->
 # Message Batches API - Java
 
@@ -12,7 +12,7 @@ The Batches API (`POST /v1/messages/batches`) processes Messages API requests as
 - Up to 100,000 requests or 256 MB per batch
 - Most batches complete within 1 hour; maximum 24 hours
 - Results available for 29 days after creation
-- Most Messages API features work (vision, tools, caching, etc.); a batch request can't set `stream`, `speed`, `fallbacks` or `max_tokens: 0`, even where the builder has the method
+- Most Messages API features work (vision, tools, caching, etc.); a batch request can't set `stream`, `speed`, `fallbacks` or `max_tokens: 0`, even where the builder has the method, and can't use async tools (the wait tool, or `status` on a `tool_result`)
 - Results arrive in any order: key by `customId()`, never by position
 
 ---

@@ -1,7 +1,7 @@
 <!--
 name: "Data: Data visualization marks and anatomy"
 description: "Reference specifications for chart marks, spacing, labels, axes, legends, and stat-tile anatomy"
-ccVersion: "2.1.336"
+ccVersion: "2.1.350"
 -->
 # Marks & anatomy
 
@@ -17,6 +17,7 @@ The data is the only thing allowed to be loud.
 | Marker / end-dot | **>= 8px** (r >= 4), filled with the series color |
 | Area fill | the series hue at **~10% opacity** (a wash, never a saturated block) |
 | Gridlines / axes | one-step-off-surface gray, **hairline (1px), solid** (never dashed), recessive |
+| Reference line (limit, target, threshold, average) | **1.5px, dashed** (about 6 on, 4 off), in the secondary text color, never a series color; runs the plot's full width, over bars and under data lines; ends in its **name and number**, which the tooltip and the table view carry too |
 
 ## The two spacers (white doing the separating)
 
@@ -34,11 +35,11 @@ mechanism; a stroke adds data-weight ink that isn't data.
 
 ## Labels & legend
 
-A **legend is always present for two or more series** - the dependable identity
+A **legend is present for two or more series** - the dependable identity
 channel; never make the reader rely on color-matching alone. Direct labels then ride
-the marks to *supplement* it. **A single series needs no legend box**: there is only
-one color, so the chart's title or subtitle already says what is plotted. A box with
-one swatch restates the title and costs space.
+the marks to *supplement* it. **Skip the legend when every line or area is named at
+its end and the ends sit well apart.** **A single series needs no legend box**: there is only
+one color, so the chart's title or subtitle already says what is plotted.
 
 - **Label selectively - never a number on every point.** A value beside every dot or
   segment is chaos and goes unread. Label the endpoint, the extreme, or the one series

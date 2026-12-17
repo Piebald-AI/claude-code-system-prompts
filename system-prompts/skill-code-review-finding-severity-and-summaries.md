@@ -1,7 +1,7 @@
 <!--
 name: "Skill: Code Review finding severity and summaries"
 description: "Defines finding severities, ranking, the summary format, and how to report repeated mistakes"
-ccVersion: "2.1.328"
+ccVersion: "2.1.350"
 -->
 Every object carries every key shown above. Its `severity` is one of:
 
@@ -26,3 +26,5 @@ sure.
 Beyond Phase 2's dedup, if the same mistake is repeated in several places,
 report it once and name the other places in its `summary`. Different mistakes
 stay separate findings, even when one change would fix them all.
+
+Ranked most-severe first. 

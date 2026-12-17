@@ -1,7 +1,7 @@
 <!--
 name: "Data: OpenTelemetry tracing reference — TypeScript"
 description: "Provides TypeScript examples for registering a tracer provider, configuring Anthropic SDK tracing, and propagating context to connect SDK and API spans"
-ccVersion: "2.1.309"
+ccVersion: "2.1.350"
 -->
 # OpenTelemetry Tracing - TypeScript
 
@@ -13,17 +13,32 @@ This example prints each span to the console. Register the tracer provider befor
 
 ```typescript
 import Anthropic from "@anthropic-ai/sdk";
+import { context, propagation, trace } from "@opentelemetry/api";
+import { AsyncLocalStorageContextManager } from "@opentelemetry/context-async-hooks";
+import {
+  CompositePropagator,
+  W3CBaggagePropagator,
+  W3CTraceContextPropagator,
+} from "@opentelemetry/core";
 import {
   ConsoleSpanExporter,
-  NodeTracerProvider,
   SimpleSpanProcessor,
-} from "@opentelemetry/sdk-trace-node";
+  TracerProvider,
+} from "@opentelemetry/sdk-trace";
 
-const provider = new NodeTracerProvider({
-  spanProcessors: [new SimpleSpanProcessor(new ConsoleSpanExporter())],
+const provider = new TracerProvider({
+  spanProcessors: [new SimpleSpanProcessor({ exporter: new ConsoleSpanExporter() })],
 });
-// register() also installs the context manager, which lets SDK spans nest under your spans.
-provider.register();
+trace.setGlobalTracerProvider(provider);
+// The context manager lets SDK spans nest under your spans.
+context.setGlobalContextManager(new AsyncLocalStorageContextManager());
+// TracerProvider registers no propagator. The SDK uses the one registered here
+// to send the traceparent and baggage headers.
+propagation.setGlobalPropagator(
+  new CompositePropagator({
+    propagators: [new W3CTraceContextPropagator(), new W3CBaggagePropagator()],
+  }),
+);
 
 const client = new Anthropic();
 const message = await client.messages.create({

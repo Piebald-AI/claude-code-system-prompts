@@ -1,9 +1,9 @@
 <!--
 name: "Data: REPL PowerShell helper declarations"
 description: "Describes the synchronous PowerShell runner and shared REPL helpers for shell calls, files, previews, and tool discovery"
-ccVersion: "2.1.328"
+ccVersion: "2.1.350"
 -->
-/** The shell. The template text goes to the shell as written, except that ` and ${ lose their backslash, so a backtick or ${ the shell should see literally goes in as a ${} value. $ single-quotes each string ${} value itself as one argument (an array: one per item; ${{raw: s}} splices s unquoted), so write ${x} bare: inside quote marks of your own, the quotes $ added no longer protect the value, and shell syntax in it can run. $(cmd, ms) runs a command given as a plain string, with an optional timeout in ms. Resolves to a ShellOutput; .nothrow() hands it back whatever the exit code. A non-zero exit throws a ShellError. The whole output of a command that would not throw even without .nothrow() is yours even when large: file names the spill file, which holds the first 64 MiB, and truncated means stdout holds only the start of the output, the rest being in that file. A failing command's output (with or without .nothrow()) has no file and can come back with its middle cut out; the end of a very long failing output can be missing too. Then truncated is true, on the ShellError too, and a line on this REPL call's stderr (not in .stderr) says what is missing. Timeouts cap at 600000 ms: past that the command keeps running in the background, and running names the task and the file its output streams to, so that file can be read instead of running the command again. */
+/** The shell. The template text goes to the shell as written, except that \` and \${ lose their backslash, so a backtick or ${ the shell should see literally goes in as a ${} value. $ single-quotes each string ${} value itself as one argument (an array: one per item; ${{raw: s}} splices s unquoted), so write ${x} bare: inside quote marks of your own, the quotes $ added no longer protect the value, and shell syntax in it can run. $(cmd, ms) runs a command given as a plain string, with an optional timeout in ms. Resolves to a ShellOutput; .nothrow() hands it back whatever the exit code. A non-zero exit throws a ShellError. The whole output of a command that would not throw even without .nothrow() is yours even when large: file names the spill file, which holds the first 64 MiB, and truncated means stdout holds only the start of the output, the rest being in that file. A failing command's output (with or without .nothrow()) has no file and can come back with its middle cut out; the end of a very long failing output can be missing too. Then truncated is true, on the ShellError too, and a line on this REPL call's stderr (not in .stderr) says what is missing. A script is stopped 600000 ms after it starts, not counting the time spent waiting on permission prompts, and a command still running then is stopped too and its output is lost. So give a long command a timeout that ends well before that. At its own timeout a command moves to the background and keeps running (it is stopped instead if background tasks are disabled): the await resolves without throwing, with exitCode null, and running names the task and the file its output streams to, so read that file instead of running the command again. */
 declare function $(strings: TemplateStringsArray, ...values: unknown[]): ShellPromise;
 declare function $(cmd: string, timeoutMs?: number): ShellPromise;
 declare namespace $ {
@@ -51,10 +51,6 @@ interface ShellOutput {
     /** why the call failed outside the command (a denial, a refusal, an interruption); the shell tool's reading of its exit */
     error?: string;
     note?: string;
-    /** the sandbox blocked the command, so this is its retry outside the sandbox; violation: what the first run's output reported as blocked */
-    unsandboxedRetry?: {
-        violation: string;
-    };
 }
 interface ShellError extends Error {
     stdout: string;
@@ -63,9 +59,6 @@ interface ShellError extends Error {
     running?: {
         taskId: string;
         outputPath: string;
-    };
-    unsandboxedRetry?: {
-        violation: string;
     };
     /** stdout holds only part of the command's output */
     truncated?: boolean;
@@ -89,7 +82,7 @@ declare function edit(path: string, edits: [old: string, next: string][], opts?:
 }>;
 /** Writes a whole file (directories created); resolves the byte count. */
 declare function write(path: string, content: string): Promise<number>;
-/** One file, read when a method is called; a relative path is from the working directory. */
+/** One file, read when a method is called; a relative path is from the working directory, and file('~/x') is in the home directory. */
 declare function file(path: string): {
     name: string;
     text(): Promise<string>;
@@ -124,6 +117,7 @@ declare function setTimeout(fn: () => void, ms?: number): number;
 declare function clearTimeout(id: number): void;
 declare function setInterval(fn: () => void, ms?: number): number;
 declare function clearInterval(id: number): void;
+/** For UTF-8 text: decodeURIComponent(escape(atob(data))). */
 declare function atob(data: string): string;
 declare function btoa(data: string): string;
 type JSONSchema = Record<string, unknown>;

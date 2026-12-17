@@ -1,33 +1,26 @@
 <!--
 name: "Tool Description: Background monitor (streaming events)"
 description: "Describes the background monitor tool that streams stdout events from long-running scripts as chat notifications, with guidelines on script quality, output volume, and selective filtering"
-ccVersion: "2.1.334"
+ccVersion: "2.1.350"
 variables:
-  - "IS_DISKLESS_SESSION_FN"
-  - "DISKLESS_MONITOR_LIFETIME_NOTE"
-  - "CAN_BACKGROUND_AGENT_KEEP_SESSION_ALIVE_FN"
-  - "BASH_TOOL_NAME"
-  - "DOES_MONITOR_OUTLIVE_REPLY_FN"
-  - "OUTLIVING_MONITOR_LIFETIME_NOTE"
-  - "DOES_SESSION_STOP_AFTER_REPLY_FN"
-  - "STOPPING_SESSION_MONITOR_LIFETIME_NOTE"
-  - "SINGLE_NOTIFICATION_GUIDANCE_BLOCK"
-  - "MONITOR_TOOL_NAME"
-  - "IS_MONITOR_EXPIRY_ENABLED_FN"
+  - "IS_DISKLESS_SESSION"
+  - "CAN_BACKGROUND_AGENT_KEEP_SESSION_ALIVE"
+  - "DOES_MONITOR_OUTLIVE_REPLY"
+  - "DOES_SESSION_STOP_AFTER_REPLY"
+  - "ARE_BACKGROUND_SHELLS_DISABLED"
+  - "IS_MONITOR_EXPIRY_ENABLED"
   - "CAN_YIELD"
-  - "YIELD_TOOL_NAME"
-  - "SINGLE_NOTIFICATION_COMMAND_NOTE"
-  - "MONITOR_TIMEOUT_GUIDANCE_FN"
+  - "MONITOR_MAX_TIMEOUT"
 -->
-Start a background monitor that streams events from a long-running script. Each stdout line is an event — you keep working and notifications arrive in the chat. Events arrive on their own schedule and are not replies from the user, even if one lands while you're waiting for the user to answer a question.${IS_DISKLESS_SESSION_FN()?` ${DISKLESS_MONITOR_LIFETIME_NOTE}${CAN_BACKGROUND_AGENT_KEEP_SESSION_ALIVE_FN()?` A wait that has an end can instead go on past your reply in a background agent that waits with foreground ${BASH_TOOL_NAME} commands (if you are a background agent, wait that way here).`:""}`:DOES_MONITOR_OUTLIVE_REPLY_FN()?` ${OUTLIVING_MONITOR_LIFETIME_NOTE}`:DOES_SESSION_STOP_AFTER_REPLY_FN()?` ${STOPPING_SESSION_MONITOR_LIFETIME_NOTE} ${CAN_BACKGROUND_AGENT_KEEP_SESSION_ALIVE_FN()?`To wait past your reply, have a background agent wait with foreground ${BASH_TOOL_NAME} commands, or tell the user what to check and when.`:"For anything longer, tell the user what to check and when."}`:""}
+Start a background monitor that streams events from a long-running script. Each stdout line is an event — you keep working and notifications arrive in the chat. Events arrive on their own schedule and are not replies from the user, even if one lands while you're waiting for the user to answer a question.${IS_DISKLESS_SESSION?` In this session a monitor can be counted on only while you are working. After your reply it may stop at any time, often within a minute, and you are told so with the user's next message. To wait for one thing before you answer, run a foreground Bash command that exits when it happens; for anything longer, tell the user what to check and when.${CAN_BACKGROUND_AGENT_KEEP_SESSION_ALIVE?` A wait that has an end can instead go on past your reply in a background agent that waits with foreground Bash commands (if you are a background agent, wait that way here).`:""}`:DOES_MONITOR_OUTLIVE_REPLY?` In this session a monitor goes on after your reply, but only a few can be started between the user's messages, and a restart of the server behind this session ends one with no notice until the user writes again.`:DOES_SESSION_STOP_AFTER_REPLY?` In this session a monitor can be counted on only while you are working: a few minutes after your reply it is likely stopped along with every other process left running here, and you may hear nothing more from it, not even that it stopped, until the user writes again. To wait for one thing before you answer, run a foreground Bash command that exits when it happens. ${CAN_BACKGROUND_AGENT_KEEP_SESSION_ALIVE?`To wait past your reply, have a background agent wait with foreground Bash commands, or tell the user what to check and when.`:`For anything longer, tell the user what to check and when.`}`:""}
 
 Pick by how many notifications you need:
-${SINGLE_NOTIFICATION_GUIDANCE_BLOCK}
-${IS_DISKLESS_SESSION_FN()||DOES_SESSION_STOP_AFTER_REPLY_FN()?`- **One per occurrence, while you work on this turn** ("show each ERROR line in the dev server's log while you try the change") → ${MONITOR_TOOL_NAME} with an unbounded command (`tail -f`, `inotifywait -m`, `while true`).
-- **One per occurrence, until a known end, while you work on this turn** ("show each test file's result as the suite you just started runs, stop when it ends") → ${MONITOR_TOOL_NAME} with a command that emits lines and then exits.`:`- **One per occurrence, ${IS_MONITOR_EXPIRY_ENABLED_FN()?"until the monitor expires (re-arm to continue)":"indefinitely"}** ("tell me every time an ERROR line appears") → Monitor with an unbounded command (`tail -f`, `inotifywait -m`, `while true`).
+- **One** ("tell me when the server is ready / the build finishes") → ${ARE_BACKGROUND_SHELLS_DISABLED||IS_DISKLESS_SESSION||DOES_SESSION_STOP_AFTER_REPLY?`run the command in the **foreground with Bash**, exiting when the condition is true, e.g. \`until grep -q "Ready in" dev.log; do sleep 0.5; done\`.`:`use **Bash with \`run_in_background\`** and a command that exits when the condition is true, e.g. \`until grep -q "Ready in" dev.log; do sleep 0.5; done\`. You get a single completion notification when it exits.`}
+${IS_DISKLESS_SESSION||DOES_SESSION_STOP_AFTER_REPLY?`- **One per occurrence, while you work on this turn** ("show each ERROR line in the dev server's log while you try the change") → Monitor with an unbounded command (\`tail -f\`, \`inotifywait -m\`, \`while true\`).
+- **One per occurrence, until a known end, while you work on this turn** ("show each test file's result as the suite you just started runs, stop when it ends") → Monitor with a command that emits lines and then exits.`:`- **One per occurrence, ${IS_MONITOR_EXPIRY_ENABLED?`until the monitor expires (re-arm to continue)`:`indefinitely`}** ("tell me every time an ERROR line appears") → Monitor with an unbounded command (\`tail -f\`, \`inotifywait -m\`, \`while true\`).
 - **One per occurrence, until a known end** ("emit each CI step result, stop when the run completes") → Monitor with a command that emits lines and then exits.`}
 
-Your script's stdout is the event stream. Each line becomes a notification. Exit ends the watch.${CAN_YIELD?` ${MONITOR_TOOL_NAME} tells you when something happens; ${YIELD_TOOL_NAME} is how you wait for it.`:""}
+Your script's stdout is the event stream. Each line becomes a notification. Exit ends the watch.${CAN_YIELD?` Monitor tells you when something happens; Yield is how you wait for it.`:""}
 
   # Each matching log line is an event
   tail -f /var/log/app.log | grep --line-buffered "ERROR"
@@ -57,7 +50,7 @@ Your script's stdout is the event stream. Each line becomes a notification. Exit
     sleep 30
   done
 
-**Don't use an unbounded command for a single notification.** `tail -f`, `inotifywait -m`, and `while true` never exit on their own, so the monitor stays armed until timeout even after the event has fired. For "tell me when X is ready," ${SINGLE_NOTIFICATION_COMMAND_NOTE}. Note that `tail -f log | grep -m 1 ...` does *not* fix this: if the log goes quiet after the match, `tail` never receives SIGPIPE and the pipeline hangs anyway.
+**Don't use an unbounded command for a single notification.** `tail -f`, `inotifywait -m`, and `while true` never exit on their own, so the monitor stays armed until timeout even after the event has fired. For "tell me when X is ready," ${ARE_BACKGROUND_SHELLS_DISABLED||IS_DISKLESS_SESSION||DOES_SESSION_STOP_AFTER_REPLY?`use a foreground Bash \`until\` loop instead`:`use Bash \`run_in_background\` with an \`until\` loop instead (one notification, ends in seconds)`}. Note that `tail -f log | grep -m 1 ...` does *not* fix this: if the log goes quiet after the match, `tail` never receives SIGPIPE and the pipeline hangs anyway.
 
 **Script quality:**
 - Every pipe stage must flush per line or matches sit in its buffer unseen: `grep` needs `--line-buffered`, `awk` needs `fflush()`. `head` cannot flush at all — `| head -N` delivers nothing until N matches accumulate, then ends the stream.
@@ -80,4 +73,4 @@ For poll loops checking job state, emit on every terminal status (`succeeded|fai
 
 Stdout lines within 200ms are batched into a single notification, so multiline output from a single event groups naturally.
 
-The script runs in the same shell environment as Bash. Exit ends the watch (exit code is reported). ${MONITOR_TIMEOUT_GUIDANCE_FN()} Use TaskStop to cancel early.
+The script runs in the same shell environment as Bash. Exit ends the watch (exit code is reported). ${IS_DISKLESS_SESSION?`Every monitor expires after \`timeout_ms\` (default 5 minutes, at most ${MONITOR_MAX_TIMEOUT}): it is killed and you get one notice with the event count. If it stops after your reply and before it expires, you learn only that it stopped, with the user's next message.`:DOES_SESSION_STOP_AFTER_REPLY?`${IS_MONITOR_EXPIRY_ENABLED?`Every monitor expires after \`timeout_ms\` (default 5 minutes, at most ${MONITOR_MAX_TIMEOUT}): it is killed and you get one notice with the event count.`:`Timeout → killed.`} Any monitor is also likely stopped a few minutes after your reply, and you may hear nothing of that until the user writes again.`:IS_MONITOR_EXPIRY_ENABLED?`Every monitor expires after \`timeout_ms\` (default 5 minutes, at most ${MONITOR_MAX_TIMEOUT}): it is killed and you get one notice with the event count. Re-arm it if you still need the watch; for a long watch (PR monitoring, log tails) set \`timeout_ms\` to the maximum and re-arm on each expiry, and widen the filter if an expiry with no events was unexpected.`:`Timeout → killed. Set \`persistent: true\` for session-length watches (PR monitoring, log tails) — the monitor runs until you call TaskStop or the session ends.`} Use TaskStop to cancel early.
