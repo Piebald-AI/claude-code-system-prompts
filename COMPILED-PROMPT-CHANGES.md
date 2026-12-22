@@ -102,7 +102,7 @@ The [last full prompt catalog](https://github.com/Piebald-AI/claude-code-system-
 
 ## 2.1.351
 
-- **No prompt changes.** We read every function that changed since 2.1.350 and compared the stored text and all 98 bundled documents. Claude's instructions are the same. Apart from version details, the only rewritten text is a log message about resending a message-thread request.
+- **No prompt changes.** We read the functions that changed since 2.1.350, apart from nine that were too large, and compared the stored text and all 98 bundled documents. Claude's instructions are the same. Apart from version details, the only rewritten text is a log message about resending a message-thread request.
 
 ## 2.1.349
 
