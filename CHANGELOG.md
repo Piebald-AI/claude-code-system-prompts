@@ -4,7 +4,7 @@ Note: Only use **NEW:** for entirely new prompt files, NOT for new additions/sec
 
 ### Claude Code System Prompts Changelog
 
-Read all the prompt changes we found in [2.1.354](./COMPILED-PROMPT-CHANGES.md#21354) and [2.1.352](./COMPILED-PROMPT-CHANGES.md#21352), and selected ones for [2.1.353](./COMPILED-PROMPT-CHANGES.md#21353) and [2.1.339 through 2.1.349](./COMPILED-PROMPT-CHANGES.md#21349).
+Read all the prompt changes we found in [2.1.354](./COMPILED-PROMPT-CHANGES.md#21354), [2.1.352](./COMPILED-PROMPT-CHANGES.md#21352) and [2.1.351](./COMPILED-PROMPT-CHANGES.md#21351), which had none, and selected ones for [2.1.353](./COMPILED-PROMPT-CHANGES.md#21353) and [2.1.339 through 2.1.349](./COMPILED-PROMPT-CHANGES.md#21349).
 
 # [2.1.350](https://github.com/Piebald-AI/claude-code-system-prompts/tree/v2.1.350)
 
