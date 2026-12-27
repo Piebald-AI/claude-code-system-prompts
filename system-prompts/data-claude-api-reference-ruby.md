@@ -1,7 +1,7 @@
 <!--
 name: "Data: Claude API reference — Ruby"
 description: "Ruby SDK reference including installation, client initialization, basic requests, streaming, and beta tool runner"
-ccVersion: "2.1.337"
+ccVersion: "2.1.354"
 -->
 # Claude API - Ruby
 
@@ -15,13 +15,17 @@ gem install anthropic
 
 ## Client Initialization
 
+> **Sign-in, through at least gem 2.22.0:** the client reads an `ant auth login` sign-in but never renews it. Once the `expires` time in `ant auth status` has passed, calls fail with a 401. The sign-in is still good, so don't switch to a key: `ant models list` renews it. In Claude Code, ask the user to type `! ant models list` at the prompt: with the Bash sandbox on, your own run can't save the new token, and the user may then have to sign in again. If that command fails, the user signs in again with `! ant auth login`. If the 401 continues, check whether `ant` and the gem read different folders (`XDG_CONFIG_HOME`, in `shared/anthropic-cli.md`).
+
 ```ruby
 require "anthropic"
 
-# Default (uses ANTHROPIC_API_KEY env var)
+# Default - resolves credentials from the environment:
+# ANTHROPIC_API_KEY, or ANTHROPIC_AUTH_TOKEN, or an `ant auth login` profile.
+# Prefer this for local dev; don't hardcode a key.
 client = Anthropic::Client.new
 
-# Explicit API key
+# Explicit API key (only when you must inject a specific key)
 client = Anthropic::Client.new(api_key: "your-api-key")
 ```
 
@@ -51,9 +55,9 @@ end
 
 ## Extended Thinking
 
-> **Fable / Mythos 5/5.1/5.2, {{OPUS_NAME}}, {{PREV_OPUS_NAME}}, Opus 4.8, Opus 4.7, Opus 4.6, and Sonnet 4.6:** Use adaptive thinking. `budget_tokens` is removed on Fable / Mythos 5/5.1/5.2, {{OPUS_NAME}}, {{PREV_OPUS_NAME}}, Opus 4.8, and 4.7 (400 if sent); deprecated on Opus 4.6 and Sonnet 4.6.
-> **{{OPUS_NAME}}:** thinking is always on - omit `thinking` (or send `{ type: "adaptive" }`, which is equivalent); `{ type: "disabled" }` returns a 400 at every effort, as does a thinking budget. Control depth with `output_config.effort` instead - the default is `medium` on this model, where {{PREV_OPUS_NAME}} defaults to `high`.
-> **{{PREV_OPUS_NAME}}:** thinking is on by default - omitting `thinking:` runs adaptive (`{ type: "adaptive" }` is equivalent), unlike Opus 4.8/4.7 where omitting it meant no thinking. `{ type: "disabled" }` is accepted only at effort `high` or lower; pairing it with `xhigh`/`max` returns a 400.
+> **Fable / Mythos 5/5.1/5.2, Opus 4.6+, and Sonnet 4.6+:** Use adaptive thinking. `budget_tokens` is removed on Fable / Mythos 5/5.1/5.2, Opus 4.7+, and Sonnet 5+ (400 if sent); deprecated on Opus 4.6 and Sonnet 4.6.
+> **{{OPUS_NAME}}, {{SONNET_NAME}}, {{PREV_OPUS_NAME}}:** thinking is always on - omit `thinking` (or send `{ type: "adaptive" }`, which is equivalent); `{ type: "disabled" }` returns a 400 at every effort, as does a thinking budget. Control depth with `output_config.effort` instead - the default is `medium` on these, where Claude Opus 5 defaults to `high`.
+> **Claude Opus 5:** thinking is on by default - omitting `thinking:` runs adaptive (`{ type: "adaptive" }` is equivalent), unlike Opus 4.8/4.7 where omitting it meant no thinking. `{ type: "disabled" }` is accepted only at effort `high` or lower; pairing it with `xhigh`/`max` returns a 400.
 > **Older models:** Use `thinking: { type: "enabled", budget_tokens: N }` (must be < `max_tokens`, min 1024).
 
 ```ruby
@@ -106,13 +110,13 @@ if message.stop_reason == :refusal && message.stop_details
 end
 ```
 
-**Refusal fallbacks ({{FABLE_NAME}}) - opt in by default.** Fallbacks are opt-in: without them a refused request simply stops. New `{{FABLE_ID}}` code should include the server-side `fallbacks` parameter (beta header `server-side-fallback-2026-07-01`, `fallbacks: [{model: "claude-opus-4-8"}]` on the beta messages call) by default. The exact Ruby binding (and the client-side middleware for providers without server-side support) is not documented here - fetch the Ruby SDK repo's `examples/` from `shared/live-sources.md`; full semantics in `shared/model-migration.md` -> Migrating to {{PREV_FABLE_NAME}} -> `refusal` stop reason.
+**Refusal fallbacks ({{FABLE_NAME}}) - opt in by default.** Fallbacks are opt-in: without them a refused request simply stops. New `{{FABLE_ID}}` code should include the server-side `fallbacks` parameter (beta header `server-side-fallback-2026-07-01`, `fallbacks: [{model: "claude-opus-4-8"}]` on the beta messages call) by default. On providers without server-side support, the SDK retries for you: leave out `fallbacks`, create the client with `middleware: [Anthropic::BetaRefusalFallbackMiddleware.new([{model: ...}])]` (that provider's model ID), and pass one `Anthropic::BetaFallbackState.new` per conversation as `request_options: {fallback_state: state}` on each `client.beta.messages` call. Full semantics in `shared/model-migration.md` -> Migrating to {{PREV_FABLE_NAME}} -> `refusal` stop reason.
 
 ---
 
 ## Beta Features
 
-`betas:` is only valid on `client.beta.messages.create`, not the non-beta path.
+`betas:` is only valid on `client.beta` methods, not the non-beta path.
 
 ### Task budgets
 

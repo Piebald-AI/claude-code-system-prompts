@@ -1,7 +1,7 @@
 <!--
 name: "Data: Message Batches API reference — Go"
 description: "Shows how to create, poll, stream results from, cancel, and list Message Batches in Go, including requests with beta features"
-ccVersion: "2.1.350"
+ccVersion: "2.1.354"
 -->
 # Message Batches API - Go
 
@@ -115,4 +115,4 @@ if err := iter.Err(); err != nil {
 
 ## Beta Features in a Batch
 
-A batch that needs a beta feature goes through `client.Beta.Messages.Batches`, with the `Beta` twin of every type above: `BetaMessageBatchNewParams` (which carries `Betas`), `BetaMessageBatchNewParamsRequest`, `BetaMessageBatchNewParamsRequestParams` (its `Messages` are `BetaMessageParam`), `BetaMessageBatchGetParams`, `BetaMessageBatchResultsParams` and `BetaMessageBatchSucceededResult`. For example, `Betas: []anthropic.AnthropicBeta{"output-300k-2026-03-24"}` raises the `max_tokens` cap to 300,000 for batches on supported models.
+A batch that needs a beta feature goes through `client.Beta.Messages.Batches`, with the `Beta` twin of every type above: `BetaMessageBatchNewParams` (which carries `Betas`), `BetaMessageBatchNewParamsRequest`, `BetaMessageBatchNewParamsRequestParams` (its `Messages` are `BetaMessageParam`), `BetaMessageBatchGetParams`, `BetaMessageBatchResultsParams` and `BetaMessageBatchSucceededResult`. For example, `Betas: []anthropic.AnthropicBeta{"output-300k-2026-03-24"}` raises the `max_tokens` cap to 300,000 for batches on supported models (not {{OPUS_NAME}} or {{SONNET_NAME}}).

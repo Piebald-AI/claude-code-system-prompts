@@ -1,7 +1,7 @@
 <!--
 name: "Skill: Update config settings file locations"
 description: "Where Claude Code stores settings.json across scopes"
-ccVersion: "2.1.318"
+ccVersion: "2.1.353"
 -->
 ## Settings File Locations
 
@@ -35,6 +35,13 @@ Settings load in order: user → project → local (later overrides earlier).
 - Prefix wildcard: `"Bash(git *)"` - matches `git`, `git status`, `git commit`, etc.
 - Tool only: `"Read"` - allows all Read operations
 - File paths: `"Edit(src/**)"` - path rules in `permissions` use `Edit(path)` for every file-writing tool (Write, Edit, NotebookEdit) and `Read(path)` for reads. `Write(path)`, `NotebookEdit(path)` and `Glob(path)` rules are not matched by file permission checks. Bare tool names (`"Write"`), deny/ask `Tool(param:value)` rules and hook `if` conditions still use each tool's own name
+
+### Auto Mode
+In auto mode a separate model checks tool calls in place of most permission prompts.
+- `autoMode` holds sentences for that model. It counts only in `~/.claude/settings.json` (not in an Anthropic-hosted cloud session), `--settings` and managed settings, never in a project's `.claude/` files. Always start a new or empty `soft_deny` or `hard_deny` list with `"$defaults"` to keep the built-in entries, unless the user asks to drop them. Do the same for `autoMode.allow` and `environment`, unless managed settings (for `allow`, also user settings or `--settings`) already have entries in that list and no `"$defaults"`.
+- `permissions.defaultMode` takes `"auto"` only in those same places, and applies from the next session unless another settings file sets another mode.
+- Saved `permissions` rules and `autoMode` entries load within seconds, with no restart, except from `--settings` and some managed settings.
+- In a terminal session, Recently blocked in `/permissions` lists the calls that auto mode blocked. The user can approve a retry there without adding a rule, and auto mode checks that retry too.
 
 ### Environment Variables
 ```json
