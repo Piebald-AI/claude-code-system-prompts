@@ -172,7 +172,7 @@ Note: Only use **NEW:** for entirely new prompt files, NOT for new additions/sec
 - **Text from files in connectors:** Now covers `text`, `description` and `notes`, and the pointer must be the whole value.
 - **Resolving artifact comments:** The user can now ask in chat to resolve threads that nobody sent to Claude.
 - **Describing artifacts:** Say created or updated, not published, unless it's open to the public.
-- **Artifact edits:** Publishing right away now covers pages, decks and designs; documents and spreadsheets are checked first.
+- **Artifact edits:** Publishing right away now covers pages, decks and designs; documents and spreadsheets are checked as usual.
 - **Calls auto mode can't check:** New messages say how to resend browser scripts, protected memory edits and escaped scripts.
 - **Auto mode check:** Notes when part of a message is missing, and can see other agents' work (off by default).
 - **`AskUserQuestion`:** Can accept eight questions in some apps, but still says to ask at most four.
