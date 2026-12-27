@@ -1,8 +1,26 @@
 # Claude Code prompt changes after 2.1.337
 
-Starting with 2.1.339, Claude Code's Linux x64 builds shipped without the JavaScript we used to extract prompts. We compared the instructions and bundled skill files we could read in each build with the previous release. For 2.1.351 through 2.1.354, we then read the changed functions and bundled files in full, apart from about 70 functions that were too large. For those, we compared only the text and names they use. So these four sections list every prompt change we found. The other sections are selected changes, not a full catalog. Some instructions have several versions, and we can't always tell which one a session gets. On this page, "by default" means what the package does by itself. That's what sessions get on Amazon Bedrock, Vertex AI and Microsoft Foundry, or with telemetry off. For everyone else, Anthropic's servers can switch most of these on or off.
+Starting with 2.1.339, Claude Code's Linux x64 builds shipped without the JavaScript we used to extract prompts. We compared the instructions and bundled skill files we could read in each build with the previous release. For 2.1.351 through 2.1.358, we then read the changed functions and bundled files in full, apart from about 95 functions that were too large. For those, we compared only the text and names they use. So these eight sections list every prompt change we found. The other sections are selected changes, not a full catalog. Some instructions have several versions, and we can't always tell which one a session gets. On this page, "by default" means what the package does by itself. That's what sessions get on Amazon Bedrock, Vertex AI and Microsoft Foundry, or with telemetry off. For everyone else, Anthropic's servers can switch most of these on or off.
 
 The [last full prompt catalog](https://github.com/Piebald-AI/claude-code-system-prompts/tree/v2.1.337/system-prompts) is for 2.1.337. We also [reconstructed the 2.1.350 catalog](https://github.com/Piebald-AI/claude-code-system-prompts/tree/v2.1.350), so that version has no section here. For changes beyond prompts, see the [Real Claude Code Changelog](https://github.com/Piebald-AI/real-claude-code-changelog).
+
+## 2.1.358
+
+- **Checking `rm` commands on Windows.** When an `rm` doesn't say what it will delete, such as `cd build && rm -rf *`, auto mode can let it start and check the paths as it runs. If the check stops it, Claude reads which kind of path the `rm` named, such as a working folder, that none of its paths were removed, and what to do next. Git Bash on Windows now has this check. One reason is new and only for Windows: "a path that can't be placed, such as a network path or one that starts with a backslash." Claude is told to name each path in full and not to remove them another way. The flag for this check is off by default, except in the desktop app with a third-party provider.
+- **Unquoted paths with spaces.** On every platform, the same check now stops an `rm` when missing quotes split the path of a folder it protects. If the user works in `/data/One Drive`, an unquoted `rm -rf /data/One Drive/app` could delete a folder named `/data/One`. Now Claude gets a message that existed before. It says to check what the path comes out as and to name the intended one in full.
+
+## 2.1.357
+
+- **Known malware sources.** Claude Code can now block a skill or a cloned folder that comes from a known malware source. If Claude calls such a skill, or runs a Bash or PowerShell command in the folder or with the skill's path, the call doesn't run. Claude gets an error that names the skill or folder and its source, and says how to remove it. For a skill, that's to delete its folder "unless you wrote it yourself" and its entry in the lock file. For a clone, it's to quit Claude Code and delete the folder. Simple `cd`, `rm` and `Remove-Item` commands still work. If the user types the skill's command, Claude sees the same message along with the user's next one. A blocked plugin is different: its skills are missing from Claude's list, and nothing tells Claude why. Anthropic's servers send the list of sources, and the package has none.
+
+## 2.1.356
+
+- **Extra instructions that come and go.** Anthropic's servers could already add text to the system prompt for some models and effort levels. If the user changed the effort partway through a conversation, Claude didn't get that text, or hear that it no longer applied. Now a system message gives Claude the text or says it's off, in words that also come from the servers. It covers the last choice of a new effort slider, and `/effort` brings the message too. Subagents don't get it, and neither do sessions with a custom system prompt.
+- **Text the servers can remove.** While that extra text is in the system prompt, the servers can also send a list of passages to cut from the prompt and from tool descriptions. By default there's no extra text, no message and nothing to cut, and the package doesn't show what any of them would say.
+
+## 2.1.355
+
+- **No prompt changes.** We read the functions that changed since 2.1.354, apart from three that were too large, and compared the stored text and all 103 bundled documents. Claude's instructions are the same, and so is the first request of a session. Apart from version details, the only new text is the names of two flags.
 
 ## 2.1.354
 
