@@ -78,6 +78,9 @@ Some candidate fragments still lack a confirmed destination or a complete templa
 Unchanged pages keep their previously published counts. For newly counted pages, we submitted each Markdown body, without the metadata header, as one user message to Anthropic’s token counter for `claude-sonnet-4-6`. Counts include message formatting and can change with the tokenizer, the assembled conversation and the values substituted at runtime. Comparing the totals across models would mix those effects with wording changes.
 
 
+> [!note]
+> **The bundle and the wire are two different views.**  Extracting from the npm package, as this repository does, gives you every string Claude Code *can* send&mdash;including the ones a particular session never reaches.  Recording the outgoing request gives the other half: which of those strings were assembled for one run, in what order, and how many tool definitions rode along with them.  [OrcaPromptVault](https://github.com/Continuum-AI-Corp/OrcaPromptVault) keeps four dated wire recordings of Claude Code, across three models (Fable 5.1 interactive and `claude -p`, Opus 4.8, Opus 5)&mdash;Fable 5.1 from a terminal is 26,131 characters and 35 tools, the same version under `claude -p` is 20,806 and 29, and the identity line itself changes between them&mdash;each with the one command that produces it again.
+
 ## Prompts
 
 Claude Code 2.1.350 · 2,513 pages
