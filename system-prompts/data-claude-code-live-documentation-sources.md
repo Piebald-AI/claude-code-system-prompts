@@ -1,7 +1,7 @@
 <!--
 name: "Data: Claude Code live documentation sources"
 description: "WebFetch URLs for fetching current Claude Code documentation from official sources"
-ccVersion: "2.1.350"
+ccVersion: "2.1.352"
 -->
 # Live Documentation Sources
 
@@ -78,4 +78,4 @@ Read `references/claude-tag.md` first - it is the offline floor for this surface
 
 ## Agent SDK
 
-For building custom agents with the Claude Agent SDK (Python or TypeScript), the docs are part of the Claude API documentation. Fetch `https://platform.claude.com/llms.txt` to find the right page, or use the `/claude-api` skill which covers the SDK in depth.
+For building custom agents with the Claude Agent SDK (Python or TypeScript), the docs are part of the Claude API documentation. Fetch `https://platform.claude.com/docs/llms.txt` to find the right page, or use the `/claude-api` skill which covers the SDK in depth.

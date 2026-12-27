@@ -1,7 +1,7 @@
 <!--
 name: "Data: OpenTelemetry tracing reference — Java"
 description: "Provides Java examples for registering a tracer provider, configuring Anthropic SDK tracing, and propagating context to connect SDK and API spans"
-ccVersion: "2.1.309"
+ccVersion: "2.1.353"
 -->
 # OpenTelemetry Tracing - Java
 
@@ -29,6 +29,11 @@ tracerProvider.close();
 ## Configure the SDK
 
 ```java
+import com.anthropic.core.RequestOptions;
+import com.anthropic.core.opentelemetry.OpenTelemetryContentMode;
+import com.anthropic.core.opentelemetry.OpenTelemetryOptions;
+import com.anthropic.core.opentelemetry.OpenTelemetryRequestOptions;
+
 // A client reads the environment variables only when built with fromEnv(). The system
 // properties anthropic.openTelemetry, anthropic.openTelemetryTracesContentMode and
 // anthropic.openTelemetryTracesMaxContentBytes take precedence over the environment.

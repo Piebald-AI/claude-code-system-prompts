@@ -1,13 +1,13 @@
 <!--
 name: "Data: Files API reference — PHP"
-description: "PHP Files API reference with a beta-era upload example and a warning that current SDKs use the stable Files API shape"
-ccVersion: "2.1.337"
+description: "PHP Files API reference including file upload and expiry, with no beta header"
+ccVersion: "2.1.353"
 -->
 # Files API - PHP
 
 ## Files API
 
-> **Out of beta.** Use `$client->files` with no beta header. In current SDKs `$client->beta->files` has breaking shape changes from previous versions, matching the stable `$client->files` - migrate per the Files API row in `shared/live-sources.md`.
+> **Out of beta.** Use `$client->files` with no beta header. This needs SDK 0.43.0 or later. `shared/beta-header-migration.md` says how to move older code off `files-api-2025-04-14`.
 
 ```php
 use Anthropic\Core\FileParam;
@@ -40,4 +40,4 @@ $temporary = $client->files->upload(
 echo $temporary->expiresAt?->format(DATE_ATOM), "\n";
 ```
 
-`expiresAt` is `null` for a file with no expiry. Use `$client->files` with no beta header, as here: requests that send `files-api-2025-04-14` don't get this field back. A message that references an expired file fails. Expiry isn't a guaranteed-deletion control: before relying on it for data handling, read File expiration in `https://platform.claude.com/docs/en/build-with-claude/files.md`.
+`expiresAt` is `null` for a file with no expiry. Use `$client->files` with no beta header, as here: requests that send `files-api-2025-04-14` get it back only when set. A message that references an expired file fails. Expiry isn't a guaranteed-deletion control: before relying on it for data handling, read File expiration in `https://platform.claude.com/docs/en/build-with-claude/files.md`.

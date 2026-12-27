@@ -1,7 +1,7 @@
 <!--
 name: "Data: Claude Platform on AWS reference"
 description: "Reference documentation for using the Claude Developer Platform through AWS infrastructure, including AnthropicAWS clients, required region and workspace configuration, SigV4 authentication, and short-term API keys"
-ccVersion: "2.1.337"
+ccVersion: "2.1.352"
 -->
 # Claude Platform on AWS
 
@@ -22,6 +22,7 @@ ccVersion: "2.1.337"
 | Java | `com.anthropic:anthropic-java-aws`, beside `anthropic-java` at the same version | `import com.anthropic.aws.backends.AwsBackend;` -> `AnthropicOkHttpClient.builder().backend(AwsBackend.fromEnv()).build()` |
 | Ruby | `gem install anthropic aws-sdk-core` | `Anthropic::AWSClient.new(aws_region: "...", workspace_id: "...")`, or `Anthropic::AWSClient.new` with the two values below in the environment. `AWS` is in capitals: `AwsClient` is a `NameError` |
 | PHP | `composer require anthropic-ai/sdk aws/aws-sdk-php` | `new Anthropic\Aws\Client(awsRegion: '...', workspaceId: '...')`, or `new Anthropic\Aws\Client()` with the two values below in the environment |
+| Rust | `cargo add anthropic --features aws` | `anthropic::platforms::aws::Client::from_env()?` |
 | `ant` CLI | See `shared/anthropic-cli.md` -> Install and auth | No client to construct: with the two values below set, `ant` commands other than `ant beta:worker` go to Claude Platform on AWS. A missing workspace ID doesn't throw, so confirm with `ant auth status` |
 
 After construction, **use the client exactly as you would `Anthropic()`** - `client.messages.create(...)`, `client.beta.sessions.*`, etc., with bare model IDs.
