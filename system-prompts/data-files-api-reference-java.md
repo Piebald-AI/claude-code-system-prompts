@@ -1,6 +1,6 @@
 <!--
 name: "Data: Files API reference — Java"
-description: "Java Files API reference including file upload, beta message references, listing, deletion, download, and metadata retrieval"
+description: "Java Files API reference including file upload, use in messages, listing, deletion, download, and metadata retrieval"
 ccVersion: "2.1.353"
 -->
 # Files API - Java

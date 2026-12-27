@@ -1,6 +1,6 @@
 <!--
 name: "System Reminder: Quick reply already delivered"
-description: "Tells the working conversation what the app already told the user so it can continue without repeating the reply."
+description: "Tells Claude that it already answered a message sent while it was working, so it can continue without repeating the reply."
 ccVersion: "2.1.353"
 variables:
   - "SIDE_ANSWERS"

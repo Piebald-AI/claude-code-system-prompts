@@ -1,6 +1,6 @@
 <!--
 name: "Data: Streaming reference — Java"
-description: "Java streaming reference including streamed content-block delta handling and text extraction"
+description: "Java streaming reference including building the final message with MessageAccumulator and handling streamed text"
 ccVersion: "2.1.353"
 -->
 # Streaming - Java

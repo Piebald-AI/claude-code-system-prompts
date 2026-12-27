@@ -205,6 +205,8 @@ Note: Only use **NEW:** for entirely new prompt files, NOT for new additions/sec
 - **Data descriptions:** Now listed in a separate [Data index](./DATA.md).
 - **Coverage:** Partial. Some new pages describe older prompts that were recovered, and unverified fragments are left out.
 
+<sub>_2.1.339 through 2.1.349 list selected changes only. 2.1.342, 2.1.343 and 2.1.344 weren't released._</sub>
+
 # [2.1.349](https://github.com/Piebald-AI/claude-code-system-prompts/releases/tag/v2.1.349)
 
 - **Scanned PDFs:** Look for pages with little or no extracted text and inspect them visually before answering.

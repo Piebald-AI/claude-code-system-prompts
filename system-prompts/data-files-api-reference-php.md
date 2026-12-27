@@ -1,6 +1,6 @@
 <!--
 name: "Data: Files API reference — PHP"
-description: "PHP Files API reference with a beta-era upload example and a warning that current SDKs use the stable Files API shape"
+description: "PHP Files API reference including file upload and expiry, with no beta header"
 ccVersion: "2.1.353"
 -->
 # Files API - PHP

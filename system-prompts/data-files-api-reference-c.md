@@ -1,6 +1,6 @@
 <!--
 name: "Data: Files API reference — C#"
-description: "C# Files API reference including beta file upload and use with beta message types"
+description: "C# Files API reference including file upload and use in messages, with no beta header"
 ccVersion: "2.1.353"
 -->
 # Files API - C#
